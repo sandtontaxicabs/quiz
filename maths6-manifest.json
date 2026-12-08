@@ -1,0 +1,17 @@
+{
+  "name": "Maths Quest 6: Stage 6 Term 1",
+  "short_name": "Maths Quest 6",
+  "description": "A standalone, gamified 50-question quiz for Cambridge Primary Mathematics Stage 6 (South Africa), Term 1 scope: the number system, numbers and sequences, and averages, with mixed question types and instant marking.",
+  "start_url": "./maths6.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#eef2ff",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

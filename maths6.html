@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Maths Quest 6: Stage 6 Term 1</title>
+<meta name="description" content="A standalone, gamified 50-question quiz for Cambridge Primary Mathematics Stage 6 (South Africa), Term 1 scope plus extra year-wide Number coverage: place value and rounding (including large numbers to millions, comparing/ordering, estimating on a number line, and rounding whole numbers to 10/100/1000), sequences (including crossing through zero), special numbers (squares, cubes), multiples/factors/primes (including odd &amp; even number rules), averages (mode, median, mean, range), and fractions/decimals/percentages (simplifying, converting, comparing, ordering, percentage-of-an-amount, and discussion prompts). Mixed question types — multiple choice, fill-in, selection, matching, Venn/Carroll diagrams, ordering, and true/false with justification." />
+<meta name="theme-color" content="#2563eb" />
+<link rel="manifest" href="maths6-manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<style>
+:root{
+  --bg1:#eef2ff; --bg2:#fff0f6; --card:#ffffff; --ink:#232946; --muted:#6b7394;
+  --purple:#6c63ff; --pink:#ff6b9d; --gold:#ffb703; --green:#06d6a0; --blue:#4cc9f0; --red:#ef476f;
+  --shadow:0 14px 34px rgba(50,50,120,.14);
+  --radius:22px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:"Baloo 2","Trebuchet MS","Segoe UI",Arial,sans-serif;color:var(--ink)}
+body{
+  background:
+    radial-gradient(circle at 8% 10%, #d9d4ff 0, transparent 40%),
+    radial-gradient(circle at 92% 15%, #ffd6e7 0, transparent 42%),
+    radial-gradient(circle at 50% 100%, #d4f7ec 0, transparent 45%),
+    linear-gradient(180deg,var(--bg1),var(--bg2));
+  padding:14px; padding-bottom:40px;
+}
+.app{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+h1,h2,h3{margin:0}
+h1{font-size:clamp(1.4rem,5vw,2rem);line-height:1.1}
+p{margin:0;color:var(--muted)}
+button{border:none;border-radius:16px;padding:12px 16px;font-size:1rem;font-weight:800;cursor:pointer;
+  transition:transform .12s ease, box-shadow .2s ease, opacity .2s ease; box-shadow:0 8px 18px rgba(70,84,150,.16);
+  font-family:inherit;}
+button:hover{transform:translateY(-1px)}
+button:active{transform:translateY(1px) scale(.98)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-primary{background:linear-gradient(135deg,var(--purple),#8a7dff);color:#fff}
+.btn-secondary{background:#eef1ff;color:var(--ink)}
+.btn-good{background:linear-gradient(135deg,var(--green),#3ee6b0);color:#04372c}
+.btn-warn{background:linear-gradient(135deg,var(--gold),#ffd166);color:#5b3d00}
+.btn-danger{background:linear-gradient(135deg,var(--red),#ff8fa3);color:#fff}
+.btn-ghost{background:transparent;color:var(--purple);box-shadow:none;text-decoration:underline;padding:6px 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.between{justify-content:space-between}
+.row.center{justify-content:center}
+.pill{padding:7px 13px;border-radius:999px;background:#eef1ff;font-weight:800;font-size:.85rem;display:inline-flex;gap:6px;align-items:center}
+.pill.gold{background:#fff4d6;color:#6f5200}
+.pill.green{background:#dcfff3;color:#04473a}
+.pill.pink{background:#ffe4ee;color:#8a1f4c}
+.badge-emoji{font-size:1.1em}
+
+/* Home screen */
+.hero{background:linear-gradient(135deg,var(--purple),#9a90ff 60%, var(--pink));color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% -10%, rgba(255,255,255,.35), transparent 45%)}
+.hero h1{color:#fff}
+.hero p{color:rgba(255,255,255,.9)}
+.level-box{background:rgba(255,255,255,.18);border-radius:16px;padding:10px 14px;backdrop-filter:blur(2px)}
+.xp-bar-outer{height:12px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden;margin-top:6px}
+.xp-bar-inner{height:100%;background:linear-gradient(90deg,var(--gold),#fff3b0);border-radius:999px;transition:width .5s ease}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.topic-grid{grid-template-columns:1fr}}
+.topic-card{border-radius:18px;padding:14px;color:#fff;position:relative;overflow:hidden;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.topic-card.placeValue{background:linear-gradient(135deg,#6c63ff,#4338ca)}
+.topic-card.rounding{background:linear-gradient(135deg,#ffb703,#fb8500)}
+.topic-card.sequences{background:linear-gradient(135deg,#4cc9f0,#4361ee)}
+.topic-card.specialNumbers{background:linear-gradient(135deg,#ef476f,#a4133c)}
+.topic-card.multiplesFactors{background:linear-gradient(135deg,#06d6a0,#1b998b)}
+.topic-card.averages{background:linear-gradient(135deg,#8338ec,#5a189a)}
+.topic-card.timeOrdering{background:linear-gradient(135deg,#2a9d8f,#264653)}
+.topic-card.fracDecPercent{background:linear-gradient(135deg,#f72585,#7209b7)}
+.history-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:14px;background:#f8f9ff;border:1px solid #eceffb;font-size:.92rem}
+.history-item + .history-item{margin-top:8px}
+.badges-shelf{display:flex;flex-wrap:wrap;gap:8px}
+.badge-chip{background:#fff7e0;border:1px solid #ffe6a6;border-radius:14px;padding:8px 10px;font-size:1.4rem;position:relative}
+.badge-chip .name{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:.6rem;font-weight:800;color:var(--muted);white-space:nowrap}
+
+/* Quiz screen */
+.progress-wrap{display:grid;gap:8px}
+.progress-label{display:flex;justify-content:space-between;font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.bar-outer{height:14px;border-radius:999px;background:#eef1ff;overflow:hidden;box-shadow:inset 0 0 0 1px #e2e6ff}
+.bar-inner{height:100%;border-radius:999px;transition:width .45s cubic-bezier(.4,1.6,.6,1)}
+.bar-inner.overall{background:linear-gradient(90deg,var(--purple),var(--pink))}
+.bar-inner.section{background:linear-gradient(90deg,var(--blue),var(--green))}
+.score-strip{display:flex;gap:10px;flex-wrap:wrap}
+.score-tile{flex:1;min-width:110px;background:#f8f9ff;border-radius:16px;padding:10px 12px;text-align:center;border:1px solid #eceffb}
+.score-tile .num{font-size:1.35rem;font-weight:900}
+.score-tile .lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;font-weight:800;letter-spacing:.03em}
+
+.qcard{padding:18px;display:grid;gap:16px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.difficulty-tag{font-size:.72rem;font-weight:900;text-transform:uppercase;padding:5px 10px;border-radius:999px;letter-spacing:.03em}
+.difficulty-tag.easy{background:#dcfff3;color:#04473a}
+.difficulty-tag.medium{background:#fff4d6;color:#6f5200}
+.difficulty-tag.hard{background:#ffe1e8;color:#8a1f4c}
+.difficulty-tag.grade6{background:linear-gradient(135deg,#232946,#5a189a);color:#fff}
+.qprompt{font-size:1.15rem;font-weight:800;line-height:1.4}
+.qprompt .math{font-family:"Cambria Math","Georgia",serif}
+.diagram-wrap{display:flex;justify-content:center;padding:6px 0}
+.choices{display:grid;gap:10px}
+.choice-btn{text-align:left;background:#f8f9ff;border:2px solid #e6e9fb;color:var(--ink);font-weight:700;padding:13px 15px;border-radius:16px;box-shadow:none;display:flex;align-items:center;gap:10px}
+.choice-btn:hover{border-color:#c9cffb}
+.choice-btn.selected{border-color:var(--purple);background:#eef0ff}
+.choice-btn.correct{border-color:var(--green);background:#dcfff3;color:#04473a}
+.choice-btn.incorrect{border-color:var(--red);background:#ffe1e8;color:#8a1f4c}
+.choice-btn.disabled-other{opacity:.55}
+.choice-letter{width:26px;height:26px;border-radius:50%;background:#e6e9fb;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:900;flex:none}
+.choice-btn.correct .choice-letter{background:var(--green);color:#fff}
+.choice-btn.incorrect .choice-letter{background:var(--red);color:#fff}
+
+.numeric-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.numeric-row input{flex:1;min-width:120px;padding:13px 15px;border-radius:16px;border:2px solid #e6e9fb;font-size:1.1rem;font-weight:800;font-family:inherit;color:var(--ink)}
+.numeric-row input:focus{outline:none;border-color:var(--purple)}
+.numeric-row span.unit{font-weight:800;color:var(--muted)}
+
+.feedback-banner{border-radius:16px;padding:12px 14px;font-weight:800;display:flex;gap:10px;align-items:center;animation:pop .35s ease}
+.feedback-banner.correct{background:#dcfff3;color:#04473a}
+.feedback-banner.incorrect{background:#fff1d6;color:#6f5200}
+.feedback-banner.wrong-final{background:#ffe1e8;color:#8a1f4c}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.shake{animation:shake .4s ease}
+
+.memo-box{background:#f5f6ff;border:2px dashed #c9cffb;border-radius:18px;padding:14px 16px;display:grid;gap:8px}
+.memo-box h4{margin:0;font-size:.95rem;color:var(--purple);display:flex;align-items:center;gap:6px}
+.memo-box .ans-line{font-weight:800}
+.memo-box .explain{color:var(--ink);line-height:1.5}
+.palette-card{padding:14px}
+.palette-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.palette-btn{padding:9px 0;border-radius:8px;font-size:.8rem;font-weight:800;background:#eef1ff;color:var(--ink);box-shadow:none;border:2px solid transparent}
+.palette-btn.current{border-color:var(--purple)}
+.palette-btn.correct{background:#dcfff3}
+.palette-btn.incorrect{background:#ffe1e8}
+.review-item{border:1px solid #eceffb;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.review-item.incorrect{border-color:#ffd0da;background:#fff8f9}
+.review-item.correct{border-color:#c9f3e3;background:#f7fffb}
+.review-q-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.review-topic{font-size:.72rem;color:var(--muted);text-transform:uppercase;font-weight:800;letter-spacing:.03em;margin-bottom:4px}
+.review-prompt{font-weight:700;margin-bottom:6px}
+.review-answers{margin-bottom:6px}
+.review-explain{color:var(--muted);font-size:.88rem;line-height:1.5}
+
+
+.nav-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.arrow-btn{width:52px;height:52px;border-radius:50%;font-size:1.3rem;display:flex;align-items:center;justify-content:center;background:#eef1ff;color:var(--purple);box-shadow:0 6px 14px rgba(70,84,150,.14)}
+
+.results-card{text-align:center;display:grid;gap:14px}
+.big-score{font-size:3rem;font-weight:900;background:linear-gradient(135deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stars-row{font-size:2rem;letter-spacing:4px}
+.section-report{text-align:left;display:grid;gap:8px}
+.section-report .sr-row{display:flex;justify-content:space-between;background:#f8f9ff;border-radius:14px;padding:10px 12px;border:1px solid #eceffb}
+
+.hidden{display:none !important}
+#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:999}
+.footer-note{text-align:center;font-size:.78rem;color:var(--muted);padding-top:6px}
+.install-banner{background:#fff7e0;border:1px solid #ffe6a6;border-radius:16px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* New interaction types: select / match / order / venn / carroll */
+.select-chip{text-align:center;background:#f8f9ff;border:2px solid #e6e9fb;color:var(--ink);font-weight:800;padding:12px 10px;border-radius:14px;box-shadow:none}
+.select-chip.armed{border-color:var(--purple);background:#eef0ff}
+.select-chip.correct{border-color:var(--green);background:#dcfff3;color:#04473a}
+.select-chip.incorrect{border-color:var(--red);background:#ffe1e8;color:#8a1f4c}
+.select-chip.disabled-other{opacity:.55}
+.select-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.match-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.match-col{display:grid;gap:8px}
+.match-btn{text-align:left;background:#f8f9ff;border:2px solid #e6e9fb;color:var(--ink);font-weight:700;padding:11px 13px;border-radius:14px;box-shadow:none;position:relative}
+.match-btn.armed{border-color:var(--purple);background:#eef0ff}
+.match-btn.paired{border-color:var(--blue)}
+.match-btn.correct{border-color:var(--green);background:#dcfff3;color:#04473a}
+.match-btn.incorrect{border-color:var(--red);background:#ffe1e8;color:#8a1f4c}
+.match-badge{display:inline-block;margin-left:6px;font-size:.75rem;font-weight:900;color:var(--purple)}
+.order-grid{display:grid;gap:8px}
+.order-btn{text-align:left;background:#f8f9ff;border:2px solid #e6e9fb;color:var(--ink);font-weight:700;padding:12px 14px;border-radius:14px;box-shadow:none;display:flex;align-items:center;gap:10px}
+.order-btn.clicked{border-color:var(--purple);background:#eef0ff}
+.order-btn.correct{border-color:var(--green);background:#dcfff3;color:#04473a}
+.order-btn.incorrect{border-color:var(--red);background:#ffe1e8;color:#8a1f4c}
+.order-num{width:24px;height:24px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900;flex:none}
+.diagram-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.diagram-cell{border:2px solid #e6e9fb;border-radius:14px;padding:10px;min-height:52px;background:#f8f9ff}
+.diagram-cell .cell-label{font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;margin-bottom:6px}
+.diagram-cell .cell-chips{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
+.diagram-cell.armed-target{border-color:var(--purple);background:#eef0ff}
+.diagram-cell.correct{border-color:var(--green)}
+.diagram-cell.incorrect{border-color:var(--red)}
+.chip-pool{display:flex;flex-wrap:wrap;gap:8px}
+.pool-chip{background:#fff;border:2px solid #e6e9fb;color:var(--ink);font-weight:800;padding:8px 12px;border-radius:12px;box-shadow:none;font-size:.9rem}
+.pool-chip.armed{border-color:var(--purple);background:#eef0ff}
+.pool-chip.placed{opacity:.35;pointer-events:none}
+.placed-chip{background:#fff;border:1px solid #d9dcf5;border-radius:10px;padding:4px 8px;font-size:.82rem;font-weight:700}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="app" id="app"></div>
+
+<script>
+/* ===================== UTILITIES ===================== */
+const rnd = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const pick = (arr) => arr[rnd(0, arr.length - 1)];
+const uid = () => Math.random().toString(36).slice(2, 10);
+function shuffle(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){const j=rnd(0,i); [a[i],a[j]]=[a[j],a[i]];} return a; }
+function fmt(n){ return Number.isInteger(n) ? n : Math.round(n*100)/100; }
+// Builds a shuffled 4-item choice list from a correct value + candidate distractors,
+// topping up with fallbackFn() if candidates collide with each other or the correct answer.
+function makeChoices(correct, candidates, fallbackFn){
+  const correctStr = String(correct);
+  const set = new Set(candidates.map(String));
+  set.delete(correctStr);
+  let guard = 0;
+  while (set.size < 3 && guard < 80){
+    const c = String(fallbackFn());
+    if (c !== correctStr) set.add(c);
+    guard++;
+  }
+  return shuffle([correctStr, ...Array.from(set)].slice(0,4));
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); return b===0 ? a : gcd(b, a%b); }
+
+/* ===================== SHARED HELPERS ===================== */
+function ordinal(n){
+  const s = ['th','st','nd','rd'];
+  const v = n % 100;
+  return n + (s[(v-20)%10] || s[v] || s[0]);
+}
+function mode(arr){
+  const counts = {};
+  arr.forEach(n => counts[n] = (counts[n]||0)+1);
+  let best = arr[0], bestCount = 0;
+  Object.entries(counts).forEach(([k,v]) => { if (v > bestCount){ best = Number(k); bestCount = v; } });
+  return best;
+}
+function median(arr){
+  const s = [...arr].sort((a,b)=>a-b);
+  const mid = Math.floor(s.length/2);
+  return s.length % 2 ? s[mid] : fmt((s[mid-1]+s[mid])/2);
+}
+function mean(arr){ return fmt(arr.reduce((s,x)=>s+x,0) / arr.length); }
+function range(arr){ return Math.max(...arr) - Math.min(...arr); }
+function factorsOf(n){ const f=[]; for (let i=1;i<=n;i++) if (n%i===0) f.push(i); return f; }
+function isSquare(n){ return Number.isInteger(Math.sqrt(n)); }
+function isCube(n){ const r = Math.round(Math.cbrt(n)); return r*r*r === n; }
+
+/* ===================== QUESTION BANK: "placeValue" (Unit 1.1) ===================== */
+function genPlaceValueQuestion(difficulty){
+  const kind = pick(['digitValue','composeDecompose','multiplyChain','selectCards','wordsToFigures','digitValueLarge','compareSymbol','orderLarge','numberLineEstimate']);
+
+  if (kind === 'digitValueLarge'){
+    const places = [
+      {name:'ones', mult:1}, {name:'tens', mult:10}, {name:'hundreds', mult:100},
+      {name:'thousands', mult:1000}, {name:'ten thousands', mult:10000},
+      {name:'hundred thousands', mult:100000}, {name:'millions', mult:1000000}
+    ];
+    const digits = [];
+    for (let i=0;i<7;i++) digits.push(rnd(1,9));
+    const numStr = digits.join('');
+    const num = Number(numStr);
+    const placeIdx = rnd(0,6);
+    const digit = digits[6-placeIdx];
+    const place = places[placeIdx];
+    const value = digit * place.mult;
+    const choices = makeChoices(value,
+      [digit, value*10, value/10],
+      () => Math.max(1, value + pick([-value*0.5, value*0.5, value*2]))
+    );
+    return {
+      id: uid(), section:'placeValue', difficulty, type:'mcq',
+      prompt: `What is the value of the digit <b>${digit}</b> in the number <b>${num.toLocaleString()}</b>?`,
+      diagramSVG: null,
+      choices: choices.map(c=>Number(c).toLocaleString()), correctAnswer: value.toLocaleString(),
+      explanation: `In ${num.toLocaleString()}, the digit ${digit} is in the ${place.name} place, so its value is <b>${value.toLocaleString()}</b>.`
+    };
+  }
+
+  if (kind === 'compareSymbol'){
+    const digitsA = rnd(4,7), digitsB = pick([digitsA, digitsA, rnd(4,7)]);
+    const a = rnd(Math.pow(10,digitsA-1), Math.pow(10,digitsA)-1);
+    const b = rnd(Math.pow(10,digitsB-1), Math.pow(10,digitsB)-1);
+    const correct = a>b?'>':a<b?'<':'=';
+    return {
+      id: uid(), section:'placeValue', difficulty, type:'mcq',
+      prompt: `Which symbol correctly compares these two numbers?<br><span class="math" style="font-size:1.3rem">${a.toLocaleString()} <b>?</b> ${b.toLocaleString()}</span>`,
+      diagramSVG: null,
+      choices: ['>','<','='], correctAnswer: correct,
+      explanation: `${a.toLocaleString()} ${correct} ${b.toLocaleString()}.<br>${correct==='>'?'The first number is larger.':correct==='<'?'The first number is smaller.':'The two numbers are equal.'}`
+    };
+  }
+
+  if (kind === 'orderLarge'){
+    const count = pick([4,5]);
+    const nums = new Set();
+    while (nums.size < count) nums.add(rnd(100000, 9999999));
+    const arr = [...nums];
+    const ascending = Math.random() < 0.5;
+    const sorted = [...arr].sort((x,y)=> ascending ? x-y : y-x);
+    const shuffled = shuffle(sorted);
+    const correctOrder = sorted.map(n => shuffled.indexOf(n));
+    return {
+      id: uid(), section:'placeValue', difficulty, type:'order',
+      prompt: `Click these numbers in order, from <b>${ascending?'smallest to largest':'largest to smallest'}</b>.`,
+      diagramSVG: null,
+      items: shuffled.map(n=>n.toLocaleString()),
+      correctOrder,
+      correctAnswerDisplay: sorted.map(n=>n.toLocaleString()).join(' → '),
+      explanation: `From ${ascending?'smallest to largest':'largest to smallest'}: <b>${sorted.map(n=>n.toLocaleString()).join(' → ')}</b>.`
+    };
+  }
+
+  if (kind === 'numberLineEstimate'){
+    const num = rnd(1500,9500);
+    const lower = Math.floor(num/1000)*1000;
+    const upper = lower+1000;
+    const correct = `Between ${lower.toLocaleString()} and ${upper.toLocaleString()}`;
+    const rangeLabel = mult => `Between ${(mult*1000).toLocaleString()} and ${((mult+1)*1000).toLocaleString()}`;
+    const correctMult = lower/1000;
+    const candidateMults = [correctMult-1, correctMult+1, correctMult-2, correctMult+2].filter(m => m >= 0 && m <= 9);
+    const choices = makeChoices(correct,
+      candidateMults.map(rangeLabel).filter(c => c !== correct),
+      () => rangeLabel(Math.max(0, Math.min(9, correctMult + pick([-4,4,-5,5]))))
+    );
+    return {
+      id: uid(), section:'placeValue', difficulty, type:'mcq',
+      prompt: `On an empty 0–10,000 number line, where would <b>${num.toLocaleString()}</b> lie?`,
+      diagramSVG: null,
+      choices, correctAnswer: correct,
+      explanation: `${num.toLocaleString()} is ${correct.toLowerCase()} — it lies between the multiples of 1000 just below and just above it.`
+    };
+  }
+
+  if (kind === 'digitValue'){
+    const whole = rnd(1, difficulty==='hard' ? 900 : 90);
+    const d1 = rnd(1,9), d2 = rnd(1,9), d3 = rnd(1,9);
+    const numStr = `${whole}.${d1}${d2}${d3}`;
+    const place = pick(['tenths','hundredths','thousandths']);
+    const digit = place==='tenths'?d1:place==='hundredths'?d2:d3;
+    const value = place==='tenths'?digit/10:place==='hundredths'?digit/100:digit/1000;
+    const correct = String(value);
+    const choices = makeChoices(correct,
+      [digit, place==='tenths'?digit/100:place==='hundredths'?(place==='hundredths'?digit/10:digit/100):digit/100, value*10],
+      () => fmt(value + pick([0.001,-0.001,0.01,-0.01,0.1,-0.1]))
+    );
+    return {
+      id: uid(), section:'placeValue', difficulty, type:'numeric',
+      prompt: `What is the value of the digit <b>${digit}</b> in the number <b>${numStr}</b>?`,
+      diagramSVG: null,
+      correctAnswer: value,
+      explanation: `In ${numStr}, the digit ${digit} is in the ${place} place, so its value is <b>${value}</b>.`
+    };
+  }
+
+  if (kind === 'composeDecompose'){
+    const whole = rnd(10,90);
+    const tenths = rnd(1,9), hundredths = rnd(1,9);
+    const num = fmt(whole + tenths/10 + hundredths/100);
+    const t = Math.floor(whole/10)*10, o = whole%10;
+    return {
+      id: uid(), section:'placeValue', difficulty, type:'gapfill',
+      prompt: `Copy and complete:<br><span class="math" style="font-size:1.2rem">${num} = ${t} + ${o} + ? + ?</span><br>(Give the tenths part, then the hundredths part.)`,
+      diagramSVG: null,
+      blanks: 2,
+      correctAnswer: [fmt(tenths/10), fmt(hundredths/100)],
+      correctAnswerDisplay: `${fmt(tenths/10)}, ${fmt(hundredths/100)}`,
+      explanation: `${num} = ${t} + ${o} + ${fmt(tenths/10)} + ${fmt(hundredths/100)}.`
+    };
+  }
+
+  if (kind === 'multiplyChain'){
+    const factor = pick([10,100,1000]);
+    const op = pick(['×','÷']);
+    const base = op === '÷' ? rnd(Math.ceil(factor/5), factor*9) : fmt(rnd(2,95) + pick([0,0.1,0.2,0.5,0.8]));
+    const result = op === '×' ? fmt(base*factor) : Math.round((base/factor)*10000)/10000;
+    const choices = makeChoices(result,
+      [op==='×'?fmt(base/factor):fmt(base*factor), fmt(result*10), fmt(result/10)],
+      () => Math.max(0.0001, fmt(result + pick([-Math.max(0.01,result*0.5), result*0.5, result*2])))
+    );
+    return {
+      id: uid(), section:'placeValue', difficulty, type:'mcq',
+      prompt: `Find the missing number:<br><span class="math" style="font-size:1.3rem">${base} ${op} ${factor} = ?</span>`,
+      diagramSVG: null,
+      choices, correctAnswer: String(result),
+      explanation: `${op === '×' ? 'Multiplying' : 'Dividing'} by ${factor} moves every digit ${Math.log10(factor)} place${factor>10?'s':''} ${op==='×'?'to the left':'to the right'}.<br>${base} ${op} ${factor} = <b>${result}</b>.`
+    };
+  }
+
+  if (kind === 'selectCards'){
+    const base = pick([12,15,18,24]);
+    const cards = shuffle([base, fmt(base/10), fmt(base/100), base*10, base*100, base*1000, fmt(base/1000)]);
+    const relation = pick([
+      {desc:`one hundred times bigger than ${base}`, val: base*100},
+      {desc:`one thousand times bigger than ${base}`, val: base*1000},
+      {desc:`one hundredth of ${base*100}`, val: base},
+      {desc:`one tenth of ${base*10}`, val: base}
+    ]);
+    const correctIdx = cards.indexOf(relation.val);
+    return {
+      id: uid(), section:'placeValue', difficulty, type:'select',
+      prompt: `Look at these number cards: <b>${cards.join(', ')}</b>.<br>Select the card that is <b>${relation.desc}</b>.`,
+      diagramSVG: null,
+      items: cards.map(String),
+      correctIndices: [correctIdx],
+      correctAnswerDisplay: String(relation.val),
+      explanation: `${relation.desc.charAt(0).toUpperCase()+relation.desc.slice(1)} is <b>${relation.val}</b>.`
+    };
+  }
+
+  // wordsToFigures
+  const thousands = rnd(100,999);
+  const hundreds = rnd(1,9);
+  const tensUnits = rnd(0,99);
+  const num = thousands*1000 + hundreds*100 + tensUnits;
+  const numWords = `${wordsUpTo999(thousands)} thousand, ${wordsUpTo999(hundreds*100+tensUnits)}`;
+  const correct = String(num);
+  const choices = makeChoices(correct,
+    [num+100, num-10, thousands*1000 + tensUnits*10 + hundreds],
+    () => Math.max(1, num + pick([-200,200,-500,500]))
+  );
+  return {
+    id: uid(), section:'placeValue', difficulty, type:'mcq',
+    prompt: `Which number is written as: "<b>${numWords}</b>"?`,
+    diagramSVG: null,
+    choices, correctAnswer: correct,
+    explanation: `"${numWords}" written in figures is <b>${correct}</b>.`
+  };
+}
+function wordsUpTo999(n){
+  const ones = ['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+  const tensWords = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  if (n === 0) return 'zero';
+  let out = '';
+  const h = Math.floor(n/100), rem = n%100;
+  if (h) out += `${ones[h]} hundred${rem?' and ':''}`;
+  if (rem){
+    if (rem < 20) out += ones[rem];
+    else { out += tensWords[Math.floor(rem/10)]; if (rem%10) out += `-${ones[rem%10]}`; }
+  }
+  return out || 'zero';
+}
+
+/* ===================== QUESTION BANK: "rounding" (Unit 1.2) ===================== */
+function genRoundingQuestion(difficulty){
+  const kind = pick(['roundToWhole','roundToTenth','selectRoundsTo','tfJustify','roundWholeNumber','estimateJustify']);
+
+  if (kind === 'roundWholeNumber'){
+    const place = pick(difficulty==='hard' ? [10,100,1000] : [10,100]);
+    const num = rnd(place, place*999) + rnd(0,9);
+    const correct = Math.round(num/place)*place;
+    const choices = makeChoices(correct,
+      [Math.floor(num/place)*place, correct+place, correct-place],
+      () => Math.max(0, correct + pick([-place*2,place*2,-place*3,place*3]))
+    );
+    return {
+      id: uid(), section:'rounding', difficulty, type:'mcq',
+      prompt: `Round <b>${num.toLocaleString()}</b> to the nearest <b>${place.toLocaleString()}</b>.`,
+      diagramSVG: null,
+      choices: choices.map(c=>Number(c).toLocaleString()), correctAnswer: correct.toLocaleString(),
+      explanation: `${num.toLocaleString()} is between ${Math.floor(num/place)*place.toLocaleString()} and ${(Math.ceil(num/place)*place).toLocaleString()}.<br>Rounded to the nearest ${place.toLocaleString()}, it becomes <b>${correct.toLocaleString()}</b>.`
+    };
+  }
+
+  if (kind === 'estimateJustify'){
+    const a = rnd(18,96), b = rnd(18,96);
+    const exact = a*b;
+    const roundA = Math.round(a/10)*10, roundB = Math.round(b/10)*10;
+    const sensibleEstimate = roundA*roundB;
+    const badEstimate = pick([a*Math.round(b/100)*100 || a*100, Math.round(a/10)*10 * b, exact + rnd(200,500)]);
+    const options = shuffle([String(sensibleEstimate), String(badEstimate), String(exact+rnd(50,150))].filter((v,i,arr)=>arr.indexOf(v)===i));
+    while (options.length < 3) options.push(String(exact - rnd(50,150)));
+    return {
+      id: uid(), section:'rounding', difficulty, type:'mcq',
+      prompt: `Which is the most sensible <b>estimate</b> for <b>${a} × ${b}</b>, found by rounding each number to the nearest 10 first?`,
+      diagramSVG: null,
+      choices: options.slice(0,4), correctAnswer: String(sensibleEstimate),
+      explanation: `Round each number to the nearest 10 first: ${a} rounds to ${roundA}, ${b} rounds to ${roundB}.<br>${roundA} × ${roundB} = <b>${sensibleEstimate}</b>. (The exact answer is ${exact}, but a sensible estimate uses rounded numbers.)`
+    };
+  }
+
+  if (kind === 'roundToWhole' || kind === 'roundToTenth'){
+    const whole = rnd(1, difficulty==='hard' ? 90 : 40);
+    const d1 = rnd(0,9), d2 = rnd(0,9);
+    const num = fmt(whole + d1/10 + d2/100);
+    const toTenth = kind === 'roundToTenth';
+    const correct = toTenth ? fmt(Math.round(num*10)/10) : Math.round(num);
+    const choices = makeChoices(correct,
+      [toTenth ? fmt(whole+d1/10) : whole, toTenth ? fmt(correct+0.1) : correct+1, toTenth ? fmt(Math.max(0,correct-0.1)) : Math.max(0,correct-1)],
+      () => fmt(Math.max(0, correct + pick(toTenth ? [-0.2,0.2,-0.3,0.3] : [-2,2,-3,3])))
+    );
+    return {
+      id: uid(), section:'rounding', difficulty, type:'mcq',
+      prompt: `Round <b>${num}</b> to the nearest ${toTenth ? 'tenth' : 'whole number'}.`,
+      diagramSVG: null,
+      choices: choices.map(c=>toTenth?fmt(Number(c)).toFixed(1):c), correctAnswer: toTenth?correct.toFixed(1):String(correct),
+      explanation: toTenth
+        ? `Look at the hundredths digit. If it is 0-4, round down (keep the tenths digit); if it is 5-9, round up.<br>${num} rounds to <b>${correct.toFixed(1)}</b>.`
+        : `Look at the tenths digit. If it is 0-4, round down; if it is 5-9, round up.<br>${num} rounds to <b>${correct}</b>.`
+    };
+  }
+
+  if (kind === 'selectRoundsTo'){
+    const target = rnd(4,9);
+    const makeNear = () => fmt(target - 0.5 + Math.round(Math.random()*98)/100);
+    const correctSet = new Set();
+    while (correctSet.size < pick([2,3])) correctSet.add(makeNear());
+    const distractors = new Set();
+    while (distractors.size < pick([3,4])){
+      const d = fmt((target+pick([1,-1])) - 0.5 + Math.round(Math.random()*98)/100);
+      if (!correctSet.has(d)) distractors.add(d);
+    }
+    const allItems = shuffle([...correctSet, ...distractors]);
+    const correctIndices = allItems.map((v,i)=>correctSet.has(v)?i:null).filter(i=>i!==null);
+    return {
+      id: uid(), section:'rounding', difficulty, type:'select',
+      prompt: `Select <b>all</b> the numbers below that round to <b>${target}</b> (to the nearest whole number).`,
+      diagramSVG: null,
+      items: allItems.map(v=>v.toFixed(2)),
+      correctIndices,
+      correctAnswerDisplay: [...correctSet].map(v=>v.toFixed(2)).join(', '),
+      explanation: `A number rounds to ${target} if it is at least ${(target-0.5).toFixed(2)} and less than ${(target+0.5).toFixed(2)}.<br>That applies to: <b>${[...correctSet].map(v=>v.toFixed(2)).join(', ')}</b>.`
+    };
+  }
+
+  // tfJustify
+  const whole = rnd(2,9);
+  const d1 = rnd(0,9), d2 = rnd(0,9);
+  const num = fmt(whole + d1/10 + d2/100);
+  const trueWhole = Math.round(num);
+  const trueTenth = fmt(Math.round(num*10)/10);
+  const claimWhole = Math.random() < 0.5 ? trueWhole : trueWhole + pick([1,-1]);
+  const claimTenth = Math.random() < 0.5 ? trueTenth : fmt(trueTenth + pick([0.1,-0.1]));
+  const isTrue = claimWhole === trueWhole && claimTenth === trueTenth;
+  return {
+    id: uid(), section:'rounding', difficulty, type:'tf',
+    prompt: `True or False: <b>${num}</b> rounds to <b>${claimWhole}</b> when rounded to the nearest whole number, and to <b>${claimTenth.toFixed(1)}</b> when rounded to the nearest tenth.`,
+    diagramSVG: null,
+    choices: ['True','False'], correctAnswer: isTrue ? 'True':'False',
+    explanation: `${num} rounds to <b>${trueWhole}</b> (nearest whole number) and to <b>${trueTenth.toFixed(1)}</b> (nearest tenth).${isTrue ? ' Both given values match, so this is True.' : ' At least one given value does not match, so this is False.'}`
+  };
+}
+
+/* ===================== QUESTION BANK: "sequences" (Unit 2.1) ===================== */
+function genSequencesQuestion(difficulty){
+  const kind = pick(['nthTermMultiply', 'gapfillArithmetic', 'countingSteps', 'tfJustify', 'crossZero']);
+
+  if (kind === 'crossZero'){
+    const step = pick([1,2,5,10]);
+    const direction = pick(['down','up']);
+    const startAbove = rnd(2,4) * step;
+    const start = direction === 'down' ? startAbove : -startAbove;
+    const terms = [0,1,2,3,4,5].map(i => direction === 'down' ? start - i*step : start + i*step);
+    const hideIdx = pick([3,4,5]);
+    const display = terms.map((t,i)=> i===hideIdx ? '?' : t);
+    return {
+      id: uid(), section:'sequences', difficulty, type:'numeric',
+      prompt: `A sequence counts ${direction === 'down' ? 'back' : 'on'} in steps of ${step}, crossing through zero:<br><b>${display.join(', ')}</b><br>What is the missing number?`,
+      diagramSVG: null,
+      correctAnswer: String(terms[hideIdx]),
+      explanation: `Counting ${direction==='down'?'back':'on'} in steps of ${step} from ${terms[0]}: ${terms.join(', ')}.<br>The sequence passes through zero, then continues into negative numbers.<br>The missing number is <b>${terms[hideIdx]}</b>.`
+    };
+  }
+
+  if (kind === 'nthTermMultiply'){
+    const mult = rnd(2,9);
+    const n = pick([10,25,40,50]);
+    const correct = mult*n;
+    const terms = [1,2,3,4].map(i=>mult*i);
+    const choices = makeChoices(correct, [correct+mult, correct-mult, n*(mult+1)], () => Math.max(1, correct + pick([-mult*2,mult*2,-mult*3,mult*3])));
+    return {
+      id: uid(), section:'sequences', difficulty, type:'mcq',
+      prompt: `A sequence starts: <b>${terms.join(', ')}, …</b><br>The position-to-term rule is "multiply by ${mult}". What is the <b>${ordinal(n)}</b> term?`,
+      diagramSVG: null,
+      choices: choices.map(Number), correctAnswer: correct,
+      explanation: `The position-to-term rule is multiply by ${mult}.<br>${ordinal(n)} term = ${n} × ${mult} = <b>${correct}</b>.`
+    };
+  }
+
+  if (kind === 'gapfillArithmetic'){
+    const first = rnd(1,10);
+    const step = rnd(2,8);
+    const terms = [first, first+step, first+2*step, first+3*step];
+    const hideStart = pick([1,2]);
+    const blanks = [terms[hideStart], terms[hideStart+1]].filter((_,i)=> hideStart+i < terms.length-1 || true);
+    // Hide the two middle terms, always keep first and last visible
+    const visible = terms.map((t,i) => (i===0 || i===terms.length-1) ? String(t) : '?');
+    return {
+      id: uid(), section:'sequences', difficulty, type:'gapfill',
+      prompt: `The numbers in this sequence increase by equal amounts each time. Find the two missing numbers:<br><b>${visible.join(', ')}</b>`,
+      diagramSVG: null,
+      blanks: 2,
+      correctAnswer: [terms[1], terms[2]],
+      correctAnswerDisplay: `${terms[1]}, ${terms[2]}`,
+      explanation: `From ${terms[0]} to ${terms[3]} is ${terms[3]-terms[0]} over 3 equal steps, so each step is ${step}.<br>The missing numbers are <b>${terms[1]}</b> and <b>${terms[2]}</b>.`
+    };
+  }
+
+  if (kind === 'countingSteps'){
+    const stepType = pick(['decimal','fraction']);
+    if (stepType === 'decimal'){
+      const start = fmt(rnd(1,20));
+      const step = pick([0.2,0.4,0.5,0.25]);
+      const terms = [0,1,2,3,4].map(i=>fmt(start+i*step));
+      const hideIdx = pick([2,3]);
+      const display = terms.map((t,i)=> i===hideIdx ? '?' : t);
+      return {
+        id: uid(), section:'sequences', difficulty, type:'numeric',
+        prompt: `A sequence counts on in steps of <b>${step}</b>:<br><b>${display.join(', ')}</b><br>What is the missing number?`,
+        diagramSVG: null,
+        correctAnswer: terms[hideIdx],
+        explanation: `Counting on in steps of ${step} from ${terms[0]}: ${terms.join(', ')}.<br>The missing number is <b>${terms[hideIdx]}</b>.`
+      };
+    }
+    // fraction quarters
+    const den = pick([4,2]);
+    const startNum = 0;
+    const terms4 = [0,1,2,3,4,5,6,7,8].map(i=>i/den);
+    const hideIdx = pick([3,5,6]);
+    const fracLabel = v => {
+      if (Number.isInteger(v)) return String(v);
+      const whole = Math.floor(v); const rem = v - whole;
+      const num2 = Math.round(rem*den);
+      return whole>0 ? `${whole} ${num2}/${den}` : `${num2}/${den}`;
+    };
+    const display = terms4.slice(0,7).map((t,i)=> i===hideIdx ? '?' : fracLabel(t));
+    return {
+      id: uid(), section:'sequences', difficulty, type:'numeric',
+      prompt: `Pablo counts up in ${den===4?'quarters':'halves'}:<br><b>${display.join(',  ')}</b><br>What is the missing number? (Give your answer as a fraction or mixed number, e.g. 1 1/4)`,
+      diagramSVG: null,
+      correctAnswer: fracLabel(terms4[hideIdx]),
+      explanation: `Counting up in ${den===4?'quarters':'halves'}: ${terms4.slice(0,7).map(fracLabel).join(', ')}.<br>The missing number is <b>${fracLabel(terms4[hideIdx])}</b>.`
+    };
+  }
+
+  // tfJustify
+  const start = rnd(10,20);
+  const step = pick([0.2,0.4,0.5,0.25]);
+  const claimTarget = fmt(start - pick([2,3,4])*step - pick([0,0.05]));
+  const stepsDown = (start - claimTarget) / step;
+  const isReachable = Math.abs(stepsDown - Math.round(stepsDown)) < 0.001 && stepsDown >= 0;
+  return {
+    id: uid(), section:'sequences', difficulty, type:'tf',
+    prompt: `A sequence starts at <b>${start}</b> and counts back in steps of <b>${step}</b>: ${start}, ${fmt(start-step)}, ${fmt(start-2*step)}, …<br>True or False: the number <b>${claimTarget}</b> will appear in this sequence.`,
+    diagramSVG: null,
+    choices: ['True','False'], correctAnswer: isReachable ? 'True':'False',
+    explanation: isReachable
+      ? `${start} − ${claimTarget} = ${fmt(start-claimTarget)}, and ${fmt(start-claimTarget)} ÷ ${step} = ${Math.round(stepsDown)}, a whole number of steps — so ${claimTarget} IS in the sequence. True.`
+      : `${start} − ${claimTarget} = ${fmt(start-claimTarget)}, and ${fmt(start-claimTarget)} ÷ ${step} is NOT a whole number of steps — so ${claimTarget} is NOT in the sequence. False.`
+  };
+}
+
+/* ===================== QUESTION BANK: "specialNumbers" (Unit 2.2) ===================== */
+function genSpecialNumbersQuestion(difficulty){
+  const kind = pick(['squareOrCube','nthSquare','compareExpr','carrollCubeOdd','matchExprValue']);
+
+  if (kind === 'squareOrCube'){
+    const isSq = Math.random() < 0.5;
+    const n = isSq ? rnd(2, difficulty==='hard'?15:12) : rnd(2,5);
+    const correct = isSq ? n*n : n*n*n;
+    const choices = makeChoices(correct, [isSq?n*(n+1):n*n*(n+1), isSq?(n-1)*(n-1):(n-1)*(n-1)*(n-1), correct+n], () => Math.max(1, correct+pick([-3,3,-5,5])));
+    return {
+      id: uid(), section:'specialNumbers', difficulty, type:'mcq',
+      prompt: `Calculate: <b>${n}<sup>${isSq?2:3}</sup></b>`,
+      diagramSVG: null,
+      choices: choices.map(Number), correctAnswer: correct,
+      explanation: isSq
+        ? `${n}² = ${n} × ${n} = <b>${correct}</b>.`
+        : `${n}³ = ${n} × ${n} × ${n} = <b>${correct}</b>.`
+    };
+  }
+
+  if (kind === 'nthSquare'){
+    const n = rnd(2,12);
+    const correct = n*n;
+    const choices = makeChoices(correct, [n*(n+1), n*2, correct+n], () => Math.max(1,correct+pick([-4,4,-6,6])));
+    return {
+      id: uid(), section:'specialNumbers', difficulty, type:'mcq',
+      prompt: `What is the <b>${ordinal(n)}</b> square number?`,
+      diagramSVG: null,
+      choices: choices.map(Number), correctAnswer: correct,
+      explanation: `The ${ordinal(n)} square number is ${n} × ${n} = <b>${correct}</b>.`
+    };
+  }
+
+  if (kind === 'compareExpr'){
+    const a = rnd(2,6), b = rnd(2,6);
+    const left = a*a*a, right = b*b;
+    let correct;
+    if (left > right) correct = `${a}³`;
+    else if (right > left) correct = `${b}²`;
+    else correct = 'They are equal';
+    const options = shuffle([`${a}³`, `${b}²`, 'They are equal'].filter((v,i,arr)=>arr.indexOf(v)===i));
+    while (options.length < 3) options.push('Not enough information');
+    return {
+      id: uid(), section:'specialNumbers', difficulty, type:'mcq',
+      prompt: `Which is larger: <b>${a}³</b> or <b>${b}²</b>?`,
+      diagramSVG: null,
+      choices: options, correctAnswer: correct,
+      explanation: `${a}³ = ${a}×${a}×${a} = ${left}.<br>${b}² = ${b}×${b} = ${right}.<br>${left===right ? `They are equal (both ${left}).` : `${left>right?`${a}³`:`${b}²`} is larger.`}`
+    };
+  }
+
+  if (kind === 'carrollCubeOdd'){
+    const pool = [1,4,8,9,16,25,27,36,49,64,81,100,121,125];
+    const chips = shuffle(pool).slice(0,6);
+    const rowLabels = ['Cube number','Not a cube number'];
+    const colLabels = ['Odd','Not odd'];
+    const correctAssignment = {};
+    chips.forEach(c => {
+      const row = isCube(c) ? 0 : 1;
+      const col = (c % 2 === 1) ? 0 : 1;
+      correctAssignment[c] = [row,col];
+    });
+    return {
+      id: uid(), section:'specialNumbers', difficulty, type:'carroll',
+      prompt: `Copy this Carroll diagram and place each number in the correct section.`,
+      diagramSVG: null,
+      chips, rowLabels, colLabels, correctAssignment,
+      correctAnswerDisplay: chips.map(c=>`${c}→${rowLabels[correctAssignment[c][0]]}/${colLabels[correctAssignment[c][1]]}`).join('; '),
+      explanation: `${chips.map(c=>`${c} is ${isCube(c)?'a cube number':'not a cube number'} and ${c%2===1?'odd':'not odd'}`).join('. ')}.`
+    };
+  }
+
+  // matchExprValue
+  const bases = shuffle([2,3,4,5]).slice(0,4);
+  const exprs = bases.map(b => pick([{e:`${b}²`, v:b*b}, {e:`${b}³`, v:b*b*b}]));
+  const values = exprs.map(x=>x.v);
+  if (new Set(values).size < 4){
+    // regenerate simply with squares of 2-5 if collision (rare)
+    const alt = [2,3,4,5].map(b=>({e:`${b}²`, v:b*b}));
+    return buildMatchQuestion(alt, difficulty);
+  }
+  return buildMatchQuestion(exprs, difficulty);
+
+  function buildMatchQuestion(list, difficulty){
+    const leftLabels = list.map(x=>x.e);
+    const rightValues = shuffle(list.map(x=>x.v));
+    const correctPairs = list.map(x => rightValues.indexOf(x.v));
+    return {
+      id: uid(), section:'specialNumbers', difficulty, type:'match',
+      prompt: `Draw lines to match each expression to its value.`,
+      diagramSVG: null,
+      left: leftLabels, right: rightValues.map(String), correctPairs,
+      correctAnswerDisplay: leftLabels.map((l,i)=>`${l} → ${list[i].v}`).join(', '),
+      explanation: list.map(x=>`${x.e} = <b>${x.v}</b>`).join('<br>')
+    };
+  }
+}
+
+/* ===================== QUESTION BANK: "multiplesFactors" (Unit 2.3) ===================== */
+function isPrime(n){
+  if (n < 2) return false;
+  for (let i=2; i*i<=n; i++) if (n % i === 0) return false;
+  return true;
+}
+
+function genMultiplesFactorsQuestion(difficulty){
+  const kind = pick(['vennMultiples','commonMultiple','selectFactors','tfJustify','divideEqually','selectPrimes','oddEvenSum','classifyMultiples']);
+
+  if (kind === 'selectPrimes'){
+    const pool = new Set();
+    while (pool.size < 8) pool.add(rnd(2,50));
+    const items = [...pool];
+    const correctIndices = items.map((v,i)=>isPrime(v)?i:null).filter(i=>i!==null);
+    if (correctIndices.length === 0){ items[0] = pick([2,3,5,7,11,13,17,19,23]); correctIndices.push(0); }
+    return {
+      id: uid(), section:'multiplesFactors', difficulty, type:'select',
+      prompt: `Select <b>all</b> the prime numbers from this list.`,
+      diagramSVG: null,
+      items: items.map(String),
+      correctIndices,
+      correctAnswerDisplay: correctIndices.map(i=>items[i]).join(', '),
+      explanation: items.map(v => `${v}: ${isPrime(v) ? 'prime — its only factors are 1 and itself' : `not prime (${factorsOf(v).filter(f=>f!==1&&f!==v)[0] ? `divisible by ${factorsOf(v).filter(f=>f!==1&&f!==v)[0]}` : 'only applies to numbers greater than 1'})`}`).join('<br>')
+    };
+  }
+
+  if (kind === 'oddEvenSum'){
+    const pairType = pick(['odd+odd','even+even','odd+even']);
+    const [a,b] = pairType === 'odd+odd' ? [rnd(1,20)*2+1, rnd(1,20)*2+1]
+      : pairType === 'even+even' ? [rnd(1,20)*2, rnd(1,20)*2]
+      : [rnd(1,20)*2+1, rnd(1,20)*2];
+    const sum = a+b;
+    const sumIsEven = sum % 2 === 0;
+    const claimEven = Math.random() < 0.5;
+    return {
+      id: uid(), section:'multiplesFactors', difficulty, type:'tf',
+      prompt: `True or False: <b>${a} + ${b}</b> is ${claimEven ? 'an even number' : 'an odd number'}.`,
+      diagramSVG: null,
+      choices: ['True','False'], correctAnswer: (claimEven === sumIsEven) ? 'True' : 'False',
+      explanation: `${a} is ${a%2===0?'even':'odd'} and ${b} is ${b%2===0?'even':'odd'}.<br>${a} + ${b} = ${sum}, which is <b>${sumIsEven?'even':'odd'}</b>.<br>Rule: odd + odd = even, even + even = even, odd + even = odd.`
+    };
+  }
+
+  if (kind === 'classifyMultiples'){
+    const divisor = pick([5,10,25,50,100]);
+    const correct = Math.random() < 0.5;
+    const n = correct ? divisor * rnd(2,40) : divisor * rnd(2,40) + pick([1,2,3,divisor===100?10:(divisor===50?5:(divisor===25?5:(divisor===10?1:1)))].filter(v=>v!==0));
+    const isMultiple = n % divisor === 0;
+    return {
+      id: uid(), section:'multiplesFactors', difficulty, type:'tf',
+      prompt: `True or False: <b>${n.toLocaleString()}</b> is a multiple of <b>${divisor}</b>.`,
+      diagramSVG: null,
+      choices: ['True','False'], correctAnswer: isMultiple ? 'True':'False',
+      explanation: `${n.toLocaleString()} ÷ ${divisor} = ${fmt(n/divisor)}.<br>${n.toLocaleString()} ${isMultiple ? 'IS' : 'is NOT'} a multiple of ${divisor}.`
+    };
+  }
+
+  if (kind === 'vennMultiples'){
+    const [a,b] = shuffle([2,3,4,5,6]).slice(0,2).sort((x,y)=>x-y);
+    const lcm = (a*b)/gcd(a,b);
+    const pool = new Set();
+    while (pool.size < 7) pool.add(rnd(2, lcm*3));
+    const chips = [...pool];
+    const regionLabels = [`Multiples of ${a} only`, `Multiples of ${b} only`, `Multiples of both ${a} and ${b}`, `Neither`];
+    const correctAssignment = {};
+    chips.forEach(c => {
+      const ma = c % a === 0, mb = c % b === 0;
+      correctAssignment[c] = ma && mb ? 2 : ma ? 0 : mb ? 1 : 3;
+    });
+    return {
+      id: uid(), section:'multiplesFactors', difficulty, type:'venn',
+      prompt: `Place each number into the correct part of the diagram.`,
+      diagramSVG: null,
+      chips, regionLabels, correctAssignment,
+      correctAnswerDisplay: chips.map(c=>`${c}→${regionLabels[correctAssignment[c]]}`).join('; '),
+      explanation: chips.map(c=>`${c}: ${c%a===0?`multiple of ${a}`:'not a multiple of '+a}${c%b===0?`, multiple of ${b}`:', not a multiple of '+b}`).join('<br>')
+    };
+  }
+
+  if (kind === 'commonMultiple'){
+    const a = rnd(3,8), b = rnd(3,8);
+    const lcm = (a*b)/gcd(a,b);
+    const floor = rnd(lcm, lcm*3);
+    const correct = Math.ceil((floor+1)/lcm)*lcm;
+    const choices = makeChoices(correct, [correct+a, correct+b, correct-lcm], () => Math.max(lcm, correct+pick([lcm,-lcm,2*lcm])));
+    return {
+      id: uid(), section:'multiplesFactors', difficulty, type:'mcq',
+      prompt: `What is the smallest common multiple of <b>${a}</b> and <b>${b}</b> that is greater than <b>${floor}</b>?`,
+      diagramSVG: null,
+      choices: choices.map(Number), correctAnswer: correct,
+      explanation: `The common multiples of ${a} and ${b} are multiples of ${lcm} (their lowest common multiple).<br>The smallest one greater than ${floor} is <b>${correct}</b>.`
+    };
+  }
+
+  if (kind === 'selectFactors'){
+    const target = pick([18,20,24,28,30,36,40]);
+    const allFactors = factorsOf(target);
+    const nonFactors = new Set();
+    while (nonFactors.size < 3){
+      const n = rnd(2, target+6);
+      if (target % n !== 0) nonFactors.add(n);
+    }
+    const shownFactors = shuffle(allFactors).slice(0, Math.min(4, allFactors.length));
+    const items = shuffle([...shownFactors, ...nonFactors]);
+    const correctIndices = items.map((v,i)=>shownFactors.includes(v)?i:null).filter(i=>i!==null);
+    return {
+      id: uid(), section:'multiplesFactors', difficulty, type:'select',
+      prompt: `Select <b>all</b> the factors of <b>${target}</b> from this list.`,
+      diagramSVG: null,
+      items: items.map(String),
+      correctIndices,
+      correctAnswerDisplay: shownFactors.join(', '),
+      explanation: `The factors of ${target} are: ${allFactors.join(', ')}.<br>From the list, that means: <b>${shownFactors.join(', ')}</b>.`
+    };
+  }
+
+  if (kind === 'tfJustify'){
+    const n8 = rnd(1,15)*8;
+    const isDiv4 = n8 % 4 === 0; // always true, used to build a true/false about the general rule
+    const makeTrueClaim = Math.random() < 0.5;
+    const claimNum = makeTrueClaim ? n8 : n8 + pick([1,2,3]);
+    const claimIsDiv8 = claimNum % 8 === 0;
+    const claimIsDiv4 = claimNum % 4 === 0;
+    return {
+      id: uid(), section:'multiplesFactors', difficulty, type:'tf',
+      prompt: `True or False: the number <b>${claimNum}</b> is divisible by 8, and every number divisible by 8 is also divisible by 4.`,
+      diagramSVG: null,
+      choices: ['True','False'], correctAnswer: claimIsDiv8 ? 'True':'False',
+      explanation: `${claimNum} ${claimIsDiv8?'IS':'is NOT'} divisible by 8 (${claimNum} ÷ 8 = ${fmt(claimNum/8)}).<br>Every multiple of 8 is also a multiple of 4, since 8 = 2 × 4 — but a multiple of 4 is not always a multiple of 8.`
+    };
+  }
+
+  // divideEqually
+  const friends = rnd(4,9);
+  const total = friends * rnd(2,8);
+  const correct = total/friends;
+  const choices = makeChoices(correct, [total, friends, correct+1], () => Math.max(1,correct+pick([-2,2,-3,3])));
+  return {
+    id: uid(), section:'multiplesFactors', difficulty, type:'mcq',
+    prompt: `A collector shares <b>${total}</b> football cards equally among <b>${friends}</b> friends. How many cards does each friend get?`,
+    diagramSVG: null,
+    choices: choices.map(Number), correctAnswer: correct,
+    explanation: `${total} ÷ ${friends} = <b>${correct}</b> cards each.`
+  };
+}
+
+/* ===================== QUESTION BANK: "averages" (Unit 3.1) ===================== */
+function genAveragesQuestion(difficulty){
+  const kind = pick(['findMeasure','rangeCalc','tfCompareMean','selectBestAverage']);
+
+  function makeDataset(n){
+    const base = rnd(5,30);
+    const data = [];
+    for (let i=0;i<n;i++) data.push(base + rnd(0,20));
+    data[1] = data[0]; // guarantee a mode
+    return data;
+  }
+
+  if (kind === 'findMeasure'){
+    const n = pick([5,6,7]);
+    const data = makeDataset(n);
+    const measureKey = pick(['mode','median','mean','range']);
+    const fns = {mode, median, mean, range};
+    const correct = fns[measureKey](data);
+    const choices = makeChoices(correct,
+      [fns.mode(data), fns.median(data), fns.mean(data), fns.range(data)].filter(v=>v!==correct),
+      () => Math.max(0, fmt(correct + pick([-3,-2,2,3])))
+    );
+    return {
+      id: uid(), section:'averages', difficulty, type:'numeric',
+      prompt: `Here is a set of numbers:<br><b>${data.join(', ')}</b><br>What is the <b>${measureKey}</b> of this set of data?`,
+      diagramSVG: null,
+      correctAnswer: correct,
+      explanation: `Mode = ${fns.mode(data)} (most frequent). Median = ${fns.median(data)} (middle value when ordered). Mean = ${fns.mean(data)} (total ÷ count). Range = ${fns.range(data)} (highest − lowest).<br>So the ${measureKey} is <b>${correct}</b>.`
+    };
+  }
+
+  if (kind === 'rangeCalc'){
+    const n = pick([5,6,7,8]);
+    const data = makeDataset(n);
+    const correct = range(data);
+    const choices = makeChoices(correct, [correct+1, Math.max(0,correct-1), Math.max(...data)], () => Math.max(0, correct+pick([-3,3,-4,4])));
+    return {
+      id: uid(), section:'averages', difficulty, type:'mcq',
+      prompt: `Find the range of this set of numbers:<br><b>${data.join(', ')}</b>`,
+      diagramSVG: null,
+      choices: choices.map(Number), correctAnswer: correct,
+      explanation: `The range is the highest value minus the lowest value.<br>${Math.max(...data)} − ${Math.min(...data)} = <b>${correct}</b>.`
+    };
+  }
+
+  if (kind === 'tfCompareMean'){
+    const n = pick([4,5,6]);
+    const dataA = makeDataset(n);
+    const dataB = makeDataset(n);
+    const meanA = mean(dataA), meanB = mean(dataB);
+    const claimHigher = pick(['A','B']);
+    const actuallyHigher = meanA > meanB ? 'A' : meanB > meanA ? 'B' : 'equal';
+    const isTrue = actuallyHigher === claimHigher;
+    return {
+      id: uid(), section:'averages', difficulty, type:'tf',
+      prompt: `Player A's scores: <b>${dataA.join(', ')}</b><br>Player B's scores: <b>${dataB.join(', ')}</b><br>True or False: Player ${claimHigher} has the higher mean average score.`,
+      diagramSVG: null,
+      choices: ['True','False'], correctAnswer: isTrue ? 'True':'False',
+      explanation: `Player A's mean = (${dataA.join('+')}) ÷ ${n} = ${meanA}.<br>Player B's mean = (${dataB.join('+')}) ÷ ${n} = ${meanB}.<br>${actuallyHigher==='equal' ? 'Both means are equal.' : `Player ${actuallyHigher} has the higher mean.`}`
+    };
+  }
+
+  // selectBestAverage
+  const scenario = pick([
+    {text:'A shopkeeper wants to know which shoe size sells the most, so they know which to stock more of.', answer:'Mode', why:'the mode shows the most frequently occurring value, which is what the shopkeeper needs to restock'},
+    {text:"A teacher wants one typical score to summarise a class test, and the scores don't have any extreme outliers.", answer:'Mean', why:'the mean uses every value and gives a fair typical score when there are no extreme outliers'},
+    {text:'A coach wants a middle score that is not affected by one unusually high or low result.', answer:'Median', why:'the median is not affected by extreme outliers, unlike the mean'},
+    {text:'Two groups want to compare how spread out (consistent) their results were.', answer:'Range', why:'the range measures how spread out the data is'}
+  ]);
+  const options = shuffle(['Mode','Median','Mean','Range']);
+  return {
+    id: uid(), section:'averages', difficulty, type:'mcq',
+    prompt: `Which measure (mode, median, mean or range) would be most useful here: <i>${scenario.text}</i>?`,
+    diagramSVG: null,
+    choices: options, correctAnswer: scenario.answer,
+    explanation: `<b>${scenario.answer}</b> is best here because ${scenario.why}.`
+  };
+}
+
+/* ===================== QUESTION BANK: "timeOrdering" (Project 1 inspired) ===================== */
+const TIME_UNITS = [
+  {label:'A second', days: 1/86400},
+  {label:'A minute', days: 1/1440},
+  {label:'An hour', days: 1/24},
+  {label:'A day', days: 1},
+  {label:'A week', days: 7},
+  {label:'A fortnight', days: 14},
+  {label:'A month', days: 30},
+  {label:'A year', days: 365},
+  {label:'A decade', days: 3652},
+  {label:'A century', days: 36524}
+];
+function genTimeOrderingQuestion(difficulty){
+  const kind = pick(['orderUnits','matchUnitDuration','conversionCalc','compareUnits']);
+
+  if (kind === 'orderUnits'){
+    const count = pick([4,5]);
+    const chosen = shuffle(TIME_UNITS).slice(0,count).sort((a,b)=>a.days-b.days);
+    const shuffled = shuffle(chosen);
+    const correctOrder = chosen.map(u => shuffled.indexOf(u));
+    return {
+      id: uid(), section:'timeOrdering', difficulty, type:'order',
+      prompt: `Click these lengths of time <b>in order, from shortest to longest</b>.`,
+      diagramSVG: null,
+      items: shuffled.map(u=>u.label),
+      correctOrder,
+      correctAnswerDisplay: chosen.map(u=>u.label).join(' → '),
+      explanation: `From shortest to longest: <b>${chosen.map(u=>u.label).join(' → ')}</b>.`
+    };
+  }
+
+  if (kind === 'matchUnitDuration'){
+    const chosen = shuffle(TIME_UNITS.filter(u=>u.days>=1)).slice(0,4);
+    const durationLabel = u => {
+      if (u.label === 'A day') return '24 hours';
+      if (u.label === 'A week') return '7 days';
+      if (u.label === 'A fortnight') return '14 days';
+      if (u.label === 'A month') return 'about 30 days';
+      if (u.label === 'A year') return '365 days';
+      if (u.label === 'A decade') return '10 years';
+      if (u.label === 'A century') return '100 years';
+      return '?';
+    };
+    const rightValues = shuffle(chosen.map(durationLabel));
+    const correctPairs = chosen.map(u => rightValues.indexOf(durationLabel(u)));
+    return {
+      id: uid(), section:'timeOrdering', difficulty, type:'match',
+      prompt: `Draw lines to match each unit of time to its approximate length.`,
+      diagramSVG: null,
+      left: chosen.map(u=>u.label), right: rightValues, correctPairs,
+      correctAnswerDisplay: chosen.map(u=>`${u.label} → ${durationLabel(u)}`).join(', '),
+      explanation: chosen.map(u=>`${u.label} = <b>${durationLabel(u)}</b>`).join('<br>')
+    };
+  }
+
+  if (kind === 'conversionCalc'){
+    const conversions = [
+      {from:'fortnights', to:'days', factor:14, n: rnd(2,6)},
+      {from:'weeks', to:'days', factor:7, n: rnd(2,10)},
+      {from:'decades', to:'years', factor:10, n: rnd(2,8)},
+      {from:'days', to:'hours', factor:24, n: rnd(2,6)},
+      {from:'minutes', to:'seconds', factor:60, n: rnd(2,10)}
+    ];
+    const c = pick(conversions);
+    const correct = c.n * c.factor;
+    const choices = makeChoices(correct, [correct+c.factor, Math.max(1,correct-c.factor), c.n], () => Math.max(1,correct+pick([-c.factor*2,c.factor*2])));
+    return {
+      id: uid(), section:'timeOrdering', difficulty, type:'mcq',
+      prompt: `How many ${c.to} are there in <b>${c.n} ${c.from}</b>?`,
+      diagramSVG: null,
+      choices: choices.map(Number), correctAnswer: correct,
+      explanation: `There are ${c.factor} ${c.to} in 1 ${c.from.slice(0,-1)}.<br>${c.n} × ${c.factor} = <b>${correct}</b> ${c.to}.`
+    };
+  }
+
+  // compareUnits
+  const a = pick(TIME_UNITS.filter(u=>u.days>=7));
+  let b;
+  do { b = pick(TIME_UNITS.filter(u=>u.days>=7)); } while (b.label === a.label);
+  const multiplierA = pick([1,2,3]);
+  const multiplierB = pick([1,2,3]);
+  const totalA = a.days * multiplierA;
+  const totalB = b.days * multiplierB;
+  const labelA = `${multiplierA} ${a.label.toLowerCase().replace(/^an? /,'')}${multiplierA>1?'s':''}`;
+  const labelB = `${multiplierB} ${b.label.toLowerCase().replace(/^an? /,'')}${multiplierB>1?'s':''}`;
+  const correct = totalA > totalB ? labelA : totalB > totalA ? labelB : 'They are equal';
+  const options = shuffle([labelA, labelB, 'They are equal'].filter((v,i,arr)=>arr.indexOf(v)===i));
+  while (options.length < 3) options.push('Not enough information');
+  return {
+    id: uid(), section:'timeOrdering', difficulty, type:'mcq',
+    prompt: `Which is longer: <b>${labelA}</b> or <b>${labelB}</b>?`,
+    diagramSVG: null,
+    choices: options, correctAnswer: correct,
+    explanation: `${labelA} ≈ ${fmt(totalA)} days. ${labelB} ≈ ${fmt(totalB)} days.<br>${totalA===totalB ? 'They are equal.' : `${totalA>totalB?labelA:labelB} is longer.`}`
+  };
+}
+
+/* ===================== QUESTION BANK: "fracDecPercent" (discussion-style equivalence) ===================== */
+const DISCUSSION_NAMES = ['Priya','Zara','Arun','Mia','Leo','Sam','Jodi','Hassan','Sofia','Kwame'];
+function genFracDecPercentQuestion(difficulty){
+  const kind = pick(['compareFractionOfAmount','chainMisconception','simplifyFraction','improperToMixed','compareFractions','fractionToDecimal','percentOfAmount','orderMixedNumbers','remainderFraction']);
+
+  if (kind === 'remainderFraction'){
+    const d = pick([3,4,5,6,8,10]);
+    const n = rnd(1,d-1);
+    const remN = d-n;
+    const items = pick(['bar of chocolate','pizza','bottle of juice','length of ribbon','bag of sweets']);
+    const name = pick(DISCUSSION_NAMES);
+    const mirroredClaimIsCorrect = (n === remN); // only true when n/d = 1/2
+    const claimMirrored = Math.random() < 0.6; // bias toward the common misconception
+    const claimedFraction = claimMirrored ? `${n}/${d}` : `${remN}/${d}`;
+    const claimedCorrect = claimMirrored ? mirroredClaimIsCorrect : true;
+    return {
+      id: uid(), section:'fracDecPercent', difficulty, type:'tf',
+      prompt: `${name} has a ${items}.<br>${name} eats ${n}/${d} of the ${items}.<br>${name} says, "I have ${claimedFraction} of my ${items} left for later."<br>Is ${name} correct?`,
+      diagramSVG: null,
+      choices: ['True','False'], correctAnswer: claimedCorrect ? 'True' : 'False',
+      explanation: `${name} ate ${n}/${d}, so what's left is 1 − ${n}/${d} = ${d}/${d} − ${n}/${d} = <b>${remN}/${d}</b>.<br>${name} claimed ${claimedFraction} was left, which is ${claimedCorrect ? 'correct' : `wrong — it should be ${remN}/${d}, not ${n}/${d} (that's the amount eaten, not the amount left)`}.`
+    };
+  }
+
+  if (kind === 'simplifyFraction'){
+    const g = pick([2,3,4,5,6]);
+    const n0 = rnd(2,8), d0 = rnd(n0+1,12);
+    const n = n0*g, d = d0*g;
+    const divisor = gcd(n,d);
+    const simpleN = n/divisor, simpleD = d/divisor;
+    const choices = makeChoices(`${simpleN}/${simpleD}`, [`${n0}/${d0+1}`, `${simpleN+1}/${simpleD}`, `${n}/${d}`], () => `${Math.max(1,simpleN+pick([-1,1]))}/${Math.max(simpleN+2,simpleD+pick([-1,1]))}`);
+    return {
+      id: uid(), section:'fracDecPercent', difficulty, type:'mcq',
+      prompt: `Write <b>${n}/${d}</b> in its simplest form.`,
+      diagramSVG: null,
+      choices, correctAnswer: `${simpleN}/${simpleD}`,
+      explanation: `The highest common factor of ${n} and ${d} is ${divisor}.<br>${n} ÷ ${divisor} = ${simpleN}, and ${d} ÷ ${divisor} = ${simpleD}.<br>So ${n}/${d} = <b>${simpleN}/${simpleD}</b> in simplest form.`
+    };
+  }
+
+  if (kind === 'improperToMixed'){
+    const d = rnd(2,9);
+    const whole = rnd(1,5);
+    const rem = rnd(1,d-1);
+    const improperN = whole*d + rem;
+    const correct = `${whole} ${rem}/${d}`;
+    const choices = makeChoices(correct, [`${whole+1} ${rem}/${d}`, `${whole} ${d-rem}/${d}`, `${rem} ${whole}/${d}`], () => `${Math.max(1,whole+pick([-1,1]))} ${rem}/${d}`);
+    return {
+      id: uid(), section:'fracDecPercent', difficulty, type:'mcq',
+      prompt: `Write <b>${improperN}/${d}</b> as a mixed number.`,
+      diagramSVG: null,
+      choices, correctAnswer: correct,
+      explanation: `${improperN} ÷ ${d} = ${whole} remainder ${rem}.<br>So ${improperN}/${d} = <b>${whole} ${rem}/${d}</b>.`
+    };
+  }
+
+  if (kind === 'compareFractions'){
+    const sameDen = Math.random() < 0.5;
+    let n1,d1,n2,d2;
+    if (sameDen){
+      d1 = d2 = pick([5,6,7,8,9,10]);
+      n1 = rnd(1,d1-1); n2 = rnd(1,d1-1);
+      while (n2 === n1) n2 = rnd(1,d1-1);
+    } else {
+      d1 = pick([2,3,4,5]); const k = pick([2,3,4]);
+      d2 = d1*k; n1 = rnd(1,d1-1); n2 = rnd(1,d2-1);
+      while (n1*d2 === n2*d1) n2 = rnd(1,d2-1);
+    }
+    const v1 = n1/d1, v2 = n2/d2;
+    const correct = v1 > v2 ? `${n1}/${d1}` : `${n2}/${d2}`;
+    return {
+      id: uid(), section:'fracDecPercent', difficulty, type:'mcq',
+      prompt: `Which fraction is <b>larger</b>: <b>${n1}/${d1}</b> or <b>${n2}/${d2}</b>?`,
+      diagramSVG: null,
+      choices: [`${n1}/${d1}`, `${n2}/${d2}`], correctAnswer: correct,
+      explanation: sameDen
+        ? `Both fractions have the same denominator (${d1}), so just compare the numerators: ${n1} ${n1>n2?'>':'<'} ${n2}.<br>So <b>${correct}</b> is larger.`
+        : `${n1}/${d1} = ${fmt(v1)} and ${n2}/${d2} = ${fmt(v2)} as decimals.<br>So <b>${correct}</b> is larger.`
+    };
+  }
+
+  if (kind === 'fractionToDecimal'){
+    const fmt3 = v => { const r = Math.round(v*1000)/1000; return Number.isInteger(r) ? String(r) : String(r); };
+    const niceFracs = [[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,8],[3,8],[5,8],[7,8],[1,10],[7,10],[1,20]];
+    const [n,d] = pick(niceFracs);
+    const correct = fmt3(n/d);
+    const choices = makeChoices(correct, [fmt3((n+1)/d), fmt3(n/(d+pick([-2,2]))), fmt3(n/d + 0.1)], () => fmt3(Math.max(0,n/d + pick([-0.1,0.1,-0.125,0.125]))));
+    return {
+      id: uid(), section:'fracDecPercent', difficulty, type:'mcq',
+      prompt: `Convert <b>${n}/${d}</b> to a decimal by dividing ${n} by ${d}.`,
+      diagramSVG: null,
+      choices, correctAnswer: correct,
+      explanation: `${n} ÷ ${d} = <b>${correct}</b>.`
+    };
+  }
+
+  if (kind === 'percentOfAmount'){
+    const pct = pick([10,20,25,50,75,5]);
+    const unit = 100 / gcd(100,pct); // smallest amount giving a whole-number result
+    const amount = unit * rnd(1,8);
+    const correct = (amount*pct)/100;
+    const choices = makeChoices(correct, [amount - correct, correct + unit, Math.max(1, correct - unit)], () => Math.max(1, correct + pick([-5,5,-10,10])));
+    return {
+      id: uid(), section:'fracDecPercent', difficulty, type:'mcq',
+      prompt: `What is <b>${pct}%</b> of <b>${amount}</b>?`,
+      diagramSVG: null,
+      choices: choices.map(Number), correctAnswer: correct,
+      explanation: `${pct}% = ${pct}/100.<br>${pct}% of ${amount} = (${pct}/100) × ${amount} = <b>${correct}</b>.`
+    };
+  }
+
+  if (kind === 'orderMixedNumbers'){
+    const d = pick([2,3,4,5]);
+    const pool = new Set();
+    while (pool.size < 4){
+      const whole = rnd(1,5);
+      const num = rnd(0,d-1);
+      pool.add(`${whole}|${num}`);
+    }
+    const mixed = [...pool].map(s => { const [w,n] = s.split('|').map(Number); return {w,n,d,val:w+n/d, label: n===0 ? String(w) : `${w} ${n}/${d}`}; });
+    const sortedAsc = [...mixed].sort((a,b)=>a.val-b.val);
+    const items = shuffle(mixed);
+    const correctOrder = sortedAsc.map(s => items.findIndex(it => it === s));
+    return {
+      id: uid(), section:'fracDecPercent', difficulty, type:'order',
+      prompt: `Click the mixed numbers in order from <b>smallest to largest</b>.`,
+      diagramSVG: null,
+      items: items.map(it=>it.label),
+      correctOrder,
+      correctAnswerDisplay: sortedAsc.map(s=>s.label).join(' < '),
+      explanation: `In order from smallest to largest: <b>${sortedAsc.map(s=>s.label).join(' < ')}</b>.`
+    };
+  }
+
+  if (kind === 'compareFractionOfAmount'){
+    const d1 = pick([2,4,5,8,10]);
+    const n1 = rnd(1,d1-1);
+    const m1 = rnd(2,10);
+    const total1 = d1*m1;
+    const N = n1*m1; // = (n1/d1)*total1, always a whole number
+
+    const sameTotal = Math.random() < 0.4;
+    let d2,n2,total2,isEquivalent;
+
+    if (sameTotal){
+      total2 = total1;
+      const k = pick([2,3,4]);
+      n2 = n1*k; d2 = d1*k;
+      isEquivalent = true;
+    } else {
+      const divs = factorsOf(N).filter(x => x <= 11);
+      n2 = pick(divs);
+      const biggerDivisors = [n2+1,n2+2,n2+3,n2+4].filter(d=>d<=12);
+      d2 = biggerDivisors.length ? pick(biggerDivisors) : n2+1;
+      total2 = (N/n2)*d2;
+      if (total2 === total1){ total2 = total1 + d2; n2 = null; } // extremely rare collision guard, handled below
+      isEquivalent = (n1*d2 === n2*d1);
+    }
+    if (n2 === null || !Number.isFinite(total2) || total2 <= 0 || total2 > 400){
+      // Fallback to the guaranteed-safe "same total" construction if the search above failed.
+      total2 = total1;
+      const k = pick([2,3,4]);
+      n2 = n1*k; d2 = d1*k;
+      isEquivalent = true;
+    }
+
+    const name = pick(DISCUSSION_NAMES);
+    return {
+      id: uid(), section:'fracDecPercent', difficulty, type:'tf',
+      prompt: `${n1}/${d1} of ${total1} and ${n2}/${d2} of ${total2} are both <b>${N}</b>, so ${n1}/${d1} and ${n2}/${d2} are equivalent fractions. Do you agree?`,
+      diagramSVG: null,
+      choices: ['True','False'], correctAnswer: isEquivalent ? 'True' : 'False',
+      explanation: isEquivalent
+        ? `Both calculations use the same total (${total1}) and reach the same answer, so ${n1}/${d1} and ${n2}/${d2} must be the same fraction (both equal ${fmt(n1/d1)}). Agreeing is correct.`
+        : `${n1}/${d1} = ${fmt(n1/d1)} as a decimal, but ${n2}/${d2} = ${fmt(n2/d2)} as a decimal — these are different fractions. They only reached the same answer (${N}) because they were taken of <b>different</b> totals (${total1} and ${total2}). Equal results from different totals does NOT mean the fractions are equivalent, so you should disagree.`
+    };
+  }
+
+  // chainMisconception — "Who agrees with X?" style
+  const presentCorrect = Math.random() < 0.5;
+  const name = pick(DISCUSSION_NAMES);
+  if (presentCorrect){
+    const niceFractions = [[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,10],[3,10],[7,10],[1,20],[1,25]];
+    const [a,b] = pick(niceFractions);
+    const decimal = fmt(a/b);
+    const percent = fmt(decimal*100);
+    return {
+      id: uid(), section:'fracDecPercent', difficulty, type:'tf',
+      prompt: `${name} thinks that ${a}/${b} is the same as ${decimal}, which is the same as ${percent}%. Do you agree with ${name}?`,
+      diagramSVG: null,
+      choices: ['True','False'], correctAnswer: 'True',
+      explanation: `${a}/${b} = ${a} ÷ ${b} = <b>${decimal}</b> as a decimal.<br>${decimal} × 100 = <b>${percent}%</b>.<br>${name} is correct.`
+    };
+  }
+
+  const b = pick([2,3,4,5,6,8,9]);
+  const wrongDecimal = fmt(b/10);
+  const wrongPercent = b;
+  const correctDecimal = fmt(1/b);
+  const correctPercent = fmt(correctDecimal*100);
+  const roundedNote = (1/b) !== correctDecimal ? ' (rounded to 2 decimal places)' : '';
+  return {
+    id: uid(), section:'fracDecPercent', difficulty, type:'tf',
+    prompt: `${name} thinks that 1/${b} is the same as ${wrongDecimal}, which is the same as ${wrongPercent}%. Do you agree with ${name}?`,
+    diagramSVG: null,
+    choices: ['True','False'], correctAnswer: 'False',
+    explanation: `1/${b} = 1 ÷ ${b} = <b>${correctDecimal}</b>${roundedNote} as a decimal (not ${wrongDecimal}).<br>${correctDecimal} × 100 = <b>${correctPercent}%</b> (not ${wrongPercent}%).<br>${name} seems to have just used the denominator's digit instead of actually dividing 1 by ${b} — so ${name} is incorrect.`
+  };
+}
+
+/* ===================== QUIZ GENERATION ===================== */
+const SECTIONS = [
+  {key:'placeValue',       name:'Place Value',               emoji:'🔢', gen: genPlaceValueQuestion},
+  {key:'rounding',         name:'Rounding Decimal Numbers',  emoji:'🎯', gen: genRoundingQuestion},
+  {key:'sequences',        name:'Counting &amp; Sequences',  emoji:'➡️', gen: genSequencesQuestion},
+  {key:'specialNumbers',   name:'Special Numbers',           emoji:'🔶', gen: genSpecialNumbersQuestion},
+  {key:'multiplesFactors', name:'Common Multiples &amp; Factors', emoji:'🧩', gen: genMultiplesFactorsQuestion},
+  {key:'averages',         name:'Averages',                  emoji:'📊', gen: genAveragesQuestion},
+  {key:'timeOrdering',     name:'Ordering Time',             emoji:'⏳', gen: genTimeOrderingQuestion},
+  {key:'fracDecPercent',   name:'Fractions, Decimals &amp; Percentages', emoji:'🧮', gen: genFracDecPercentQuestion}
+];
+// Topic-balanced draw: 50 questions total, roughly even across 8 topics.
+const DRAW_PLAN = {
+  placeValue:6, rounding:6, sequences:6, specialNumbers:6, multiplesFactors:6, averages:6, timeOrdering:7, fracDecPercent:7
+};
+// Overall quiz-wide difficulty mix (not per-topic): 50 questions total.
+const GLOBAL_DIFF_COUNTS = {hard:25, medium:10, easy:10, grade6:5};
+
+function generateQuiz(){
+  // Build a topic-balanced slot list (per DRAW_PLAN), shuffle it, then pair each
+  // slot with a shuffled difficulty from GLOBAL_DIFF_COUNTS and generate a fresh,
+  // randomised question for it — so every attempt (and every restart) is a new set of 50.
+  const topicSlots = [];
+  Object.entries(DRAW_PLAN).forEach(([key,n]) => { for (let i=0;i<n;i++) topicSlots.push(key); });
+  const diffSlots = [];
+  Object.entries(GLOBAL_DIFF_COUNTS).forEach(([diff,n]) => { for (let i=0;i<n;i++) diffSlots.push(diff); });
+  const shuffledTopics = shuffle(topicSlots);
+  const shuffledDiffs = shuffle(diffSlots);
+  return shuffledTopics.map((key,i) => {
+    const sec = SECTIONS.find(s=>s.key===key);
+    return sec.gen(shuffledDiffs[i]);
+  });
+}
+
+/* ===================== PERSISTENCE ===================== */
+const LS_SAVE = 'mq6_saved_v1';
+const LS_HISTORY = 'mq6_history_v1';
+const LS_XP = 'mq6_xp_v1';
+
+function loadJSON(key, fallback){
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch(e){ return fallback; }
+}
+function saveJSON(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+
+function getXP(){ return loadJSON(LS_XP, {xp:0}); }
+function addXP(n){ const d = getXP(); d.xp += n; saveJSON(LS_XP, d); return d.xp; }
+function levelFromXP(xp){ return Math.floor(xp/100) + 1; }
+function xpIntoLevel(xp){ return xp % 100; }
+
+function getHistory(){ return loadJSON(LS_HISTORY, []); }
+function pushHistory(entry){ const h = getHistory(); h.unshift(entry); saveJSON(LS_HISTORY, h.slice(0,25)); }
+
+/* ===================== APP STATE ===================== */
+let state = null; // active quiz state
+
+function newQuizState(){
+  paletteOpen = false;
+  return {
+    startedAt: Date.now(),
+    questions: generateQuiz(),
+    index: 0,
+    answers: {}, // qid -> {chosen, correct, attempts, resolved}
+  };
+}
+
+function totalCount(){ return state.questions.length; }
+function answeredCount(){ return Object.values(state.answers).filter(a=>a.resolved).length; }
+function correctCount(){ return Object.values(state.answers).filter(a=>a.resolved && a.correct).length; }
+function sectionQuestions(sectionKey){ return state.questions.filter(q=>q.section===sectionKey); }
+function sectionAnsweredCount(sectionKey){ return sectionQuestions(sectionKey).filter(q=>state.answers[q.id] && state.answers[q.id].resolved).length; }
+function sectionCorrectCount(sectionKey){ return sectionQuestions(sectionKey).filter(q=>state.answers[q.id] && state.answers[q.id].resolved && state.answers[q.id].correct).length; }
+
+/* ===================== RENDERING ===================== */
+const app = document.getElementById('app');
+
+function go(view){ window.location.hash = view; render(); }
+
+function render(){
+  const hash = window.location.hash.replace('#','') || 'home';
+  if (hash === 'home') return renderHome();
+  if (hash === 'quiz') return renderQuiz();
+  if (hash === 'results') return renderResults();
+  if (hash === 'review') return renderReview();
+  renderHome();
+}
+window.addEventListener('hashchange', render);
+
+/* ===================== QUESTION PALETTE (jump to any question) ===================== */
+let paletteOpen = false;
+function paletteHTML(){
+  const items = state.questions.map((q,i) => {
+    const ans = state.answers[q.id];
+    let cls = 'palette-btn';
+    if (i === state.index) cls += ' current';
+    if (ans && ans.resolved) cls += ans.correct ? ' correct' : ' incorrect';
+    return `<button type="button" class="${cls}" data-idx="${i}">${i+1}</button>`;
+  }).join('');
+  return `<div class="palette-grid">${items}</div>`;
+}
+function jumpToQuestion(i){ state.index = i; paletteOpen = false; saveJSON(LS_SAVE, state); render(); }
+
+/* ===================== POST-QUIZ REVIEW (all / correct only / incorrect only) ===================== */
+let reviewFilter = 'all';
+function renderReview(){
+  const report = window._lastReport;
+  if (!report){ go('home'); return; }
+  const filtered = report.questions
+    .map((q,i) => ({...q, num:i+1}))
+    .filter(q => reviewFilter==='all' ? true : reviewFilter==='correct' ? q.wasCorrect : !q.wasCorrect);
+  const correctCountR = report.questions.filter(q=>q.wasCorrect).length;
+  const incorrectCountR = report.questions.length - correctCountR;
+
+  app.innerHTML = `
+    <div class="card">
+      <div class="row between" style="margin-bottom:10px">
+        <h3>🔍 Review Your Answers</h3>
+        <button class="btn-secondary" id="backResultsBtn">← Back to Results</button>
+      </div>
+      <div class="row" style="gap:8px;margin-bottom:14px">
+        <button class="${reviewFilter==='all'?'btn-primary':'btn-secondary'}" data-filter="all">All (${report.questions.length})</button>
+        <button class="${reviewFilter==='correct'?'btn-primary':'btn-secondary'}" data-filter="correct">✅ Correct (${correctCountR})</button>
+        <button class="${reviewFilter==='incorrect'?'btn-primary':'btn-secondary'}" data-filter="incorrect">❌ Incorrect (${incorrectCountR})</button>
+      </div>
+      ${filtered.length===0 ? '<p>No questions match this filter.</p>' : filtered.map(q => `
+        <div class="review-item ${q.wasCorrect?'correct':'incorrect'}">
+          <div class="review-q-head"><b>Q${q.num}</b> <span class="pill ${q.wasCorrect?'green':'pink'}">${q.wasCorrect?'Correct':'Incorrect'}</span></div>
+          <div class="review-topic">${(SECTIONS.find(s=>s.key===q.section)||{}).name || q.section} · ${q.difficulty === 'grade6' ? 'Grade 6' : q.difficulty}</div>
+          <div class="review-prompt">${q.prompt}</div>
+          <div class="review-answers">Your answer: <b>${q.chosen===null?'<i>no answer</i>':q.chosen}</b>${q.wasCorrect?'':`<br>Correct answer: <b>${q.correctAnswer}</b>`}</div>
+          <div class="review-explain">${q.explanation}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  document.getElementById('backResultsBtn').onclick = () => go('results');
+  document.querySelectorAll('[data-filter]').forEach(btn => {
+    btn.onclick = () => { reviewFilter = btn.getAttribute('data-filter'); renderReview(); };
+  });
+}
+
+function renderHome(){
+  const saved = loadJSON(LS_SAVE, null);
+  const history = getHistory();
+  const xpData = getXP();
+  const level = levelFromXP(xpData.xp);
+  const pct = xpIntoLevel(xpData.xp);
+
+  app.innerHTML = `
+    <div class="card hero">
+      <div class="row between">
+        <div>
+          <h1>🌟 Maths Quest 6</h1>
+          <p>Cambridge Primary Mathematics Stage 6 (South Africa) — Term 1 scope with extra year-wide Number coverage (large numbers, primes, odd/even rules, negative-number sequences, fraction/decimal/percentage skills), 8 topics, 50 Qs, every attempt brand-new</p>
+        </div>
+        <div class="level-box">
+          <div class="row" style="gap:6px"><span style="font-weight:900">Level ${level}</span> <span style="opacity:.85">⭐</span></div>
+          <div class="xp-bar-outer"><div class="xp-bar-inner" style="width:${pct}%"></div></div>
+          <div style="font-size:.72rem;opacity:.85;margin-top:2px">${pct}/100 XP to next level</div>
+        </div>
+      </div>
+    </div>
+
+    ${saved ? `
+    <div class="card install-banner">
+      <div><b>⏸️ You have a saved quiz in progress</b><br><span style="font-size:.85rem;color:var(--muted)">Question ${saved.index+1} of ${saved.questions.length}</span></div>
+      <div class="row">
+        <button class="btn-primary" id="continueBtn">Continue ▶</button>
+        <button class="btn-ghost" id="discardBtn">Discard</button>
+      </div>
+    </div>` : ''}
+
+    <div class="card">
+      <h3 style="margin-bottom:10px">Start a fresh quiz</h3>
+      <p style="margin-bottom:12px">Every time you play, you'll get 50 brand-new randomised questions — mixed types (multiple choice, fill-in, selection, matching, Venn/Carroll diagrams, ordering, true/false) — 50% hard, 20% medium, 20% easy, and 10% Grade 6 stretch questions for deeper thinking!</p>
+      <div class="topic-grid">
+        <div class="topic-card placeValue"><div><b>🔢 Place Value</b><br><span style="opacity:.9;font-size:.85rem">Digit values to 3 decimal places, ×/÷ by 10/100/1000</span></div></div>
+        <div class="topic-card rounding"><div><b>🎯 Rounding Decimal Numbers</b><br><span style="opacity:.9;font-size:.85rem">Nearest whole number and nearest tenth</span></div></div>
+        <div class="topic-card sequences"><div><b>➡️ Counting &amp; Sequences</b><br><span style="opacity:.9;font-size:.85rem">Term-to-term and position-to-term rules</span></div></div>
+        <div class="topic-card specialNumbers"><div><b>🔶 Special Numbers</b><br><span style="opacity:.9;font-size:.85rem">Square &amp; cube numbers</span></div></div>
+        <div class="topic-card multiplesFactors"><div><b>🧩 Common Multiples &amp; Factors</b><br><span style="opacity:.9;font-size:.85rem">Venn diagrams, shared factors</span></div></div>
+        <div class="topic-card averages"><div><b>📊 Averages</b><br><span style="opacity:.9;font-size:.85rem">Mode, median, mean and range</span></div></div>
+        <div class="topic-card timeOrdering"><div><b>⏳ Ordering Time</b><br><span style="opacity:.9;font-size:.85rem">Comparing units from seconds to centuries</span></div></div>
+        <div class="topic-card fracDecPercent"><div><b>🧮 Fractions, Decimals &amp; Percentages</b><br><span style="opacity:.9;font-size:.85rem">Equivalence discussion prompts, agree or disagree?</span></div></div>
+      </div>
+      <div class="row center" style="margin-top:14px">
+        <button class="btn-primary" id="startBtn" style="font-size:1.1rem;padding:14px 28px">🚀 Start New Quiz</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🏆 Your Badges</h3>
+      <div class="badges-shelf" style="margin-top:12px">
+        ${renderBadgeShelf(history)}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Your Past Attempts</h3>
+      <div style="margin-top:12px">
+      ${history.length===0 ? '<p>No attempts yet — play your first quiz!</p>' : history.slice(0,8).map(h => `
+        <div class="history-item">
+          <span>${new Date(h.date).toLocaleDateString()} ${new Date(h.date).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span>
+          <span class="pill ${h.percent>=90?'gold':h.percent>=70?'green':'pink'}">${h.correct}/${h.total} · ${h.percent}%</span>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="footer-note">A standalone Stage 6 Term 1 quiz · Made for a maths superstar 🌟</div>
+  `;
+
+  document.getElementById('startBtn').onclick = () => {
+    state = newQuizState();
+    saveJSON(LS_SAVE, state);
+    go('quiz');
+  };
+  const cbtn = document.getElementById('continueBtn');
+  if (cbtn) cbtn.onclick = () => { state = saved; go('quiz'); };
+  const dbtn = document.getElementById('discardBtn');
+  if (dbtn) dbtn.onclick = () => { localStorage.removeItem(LS_SAVE); render(); };
+}
+
+function computeBadgesForAttempt(report){
+  const badges = [];
+  if (report.percent === 100) badges.push({e:'🏆', n:'Cum Laude'});
+  else if (report.percent >= 90) badges.push({e:'🎖️', n:'Distinction'});
+  else if (report.percent >= 75) badges.push({e:'⭐', n:'Merit'});
+  report.sectionReports.forEach(sr => { if (sr.percent === 100) badges.push({e:'🌟', n: sr.name+' Master'}); });
+  badges.push({e:'✅', n:'Completed'});
+  return badges;
+}
+
+function renderBadgeShelf(history){
+  if (history.length===0) return '<p>Complete a quiz to start earning badges!</p>';
+  const all = [];
+  history.forEach(h => (h.badges||[]).forEach(b => all.push(b)));
+  const seen = new Set();
+  const unique = all.filter(b => { const k=b.n; if (seen.has(k)) return false; seen.add(k); return true; });
+  if (unique.length===0) return '<p>Complete a quiz to start earning badges!</p>';
+  return unique.map(b => `<div class="badge-chip">${b.e}</div>`).join('');
+}
+
+function renderQuiz(){
+  if (!state){ go('home'); return; }
+  const q = state.questions[state.index];
+  const total = totalCount();
+  const answered = answeredCount();
+  const correct = correctCount();
+  const percent = answered ? Math.round((correct/answered)*100) : 0;
+  const sec = SECTIONS.find(s=>s.key===q.section);
+  const secTotal = sectionQuestions(q.section).length;
+  const secAnswered = sectionAnsweredCount(q.section);
+
+  const existing = state.answers[q.id];
+  const resolved = existing && existing.resolved;
+
+  app.innerHTML = `
+    <div class="card progress-wrap">
+      <div class="row between">
+        <div class="progress-label">Overall Progress</div>
+        <div class="progress-label">${answered}/${total}</div>
+      </div>
+      <div class="bar-outer"><div class="bar-inner overall" style="width:${(answered/total)*100}%"></div></div>
+      <div class="row between" style="margin-top:4px">
+        <div class="progress-label">${sec.emoji} ${sec.name}</div>
+        <div class="progress-label">${secAnswered}/${secTotal}</div>
+      </div>
+      <div class="bar-outer"><div class="bar-inner section" style="width:${(secAnswered/secTotal)*100}%"></div></div>
+      <div class="score-strip" style="margin-top:6px">
+        <div class="score-tile"><div class="num">${correct}/${answered||0}</div><div class="lbl">Score</div></div>
+        <div class="score-tile"><div class="num">${percent}%</div><div class="lbl">Accuracy</div></div>
+        <div class="score-tile"><div class="num">${state.index+1}/${total}</div><div class="lbl">Question</div></div>
+      </div>
+      <button class="btn-ghost" id="paletteBtn" style="justify-self:start">🗂️ Jump to any question</button>
+    </div>
+
+    ${paletteOpen ? `<div class="card palette-card">${paletteHTML()}</div>` : ''}
+
+    <div class="card qcard" id="qcard">
+      <div class="qtop">
+        <span class="difficulty-tag ${q.difficulty}">${q.difficulty === 'grade6' ? 'Grade 6 ⭐' : q.difficulty}</span>
+        <span class="pill">${sec.emoji} ${sec.name}</span>
+      </div>
+      <div class="qprompt">${q.prompt}</div>
+      ${q.diagramSVG ? `<div class="diagram-wrap">${q.diagramSVG}</div>` : ''}
+      <div id="answerArea"></div>
+      <div id="feedbackArea"></div>
+      <div id="memoArea"></div>
+      <div class="nav-row">
+        <button class="arrow-btn" id="backBtn" ${state.index===0 ? 'disabled':''}>←</button>
+        <button class="btn-secondary" id="saveExitBtn">💾 Save &amp; Exit</button>
+        <button class="arrow-btn" id="fwdBtn" ${resolved ? '' : 'disabled'}>→</button>
+      </div>
+    </div>
+  `;
+
+  renderAnswerArea(q, existing);
+
+  document.getElementById('backBtn').onclick = () => { state.index = Math.max(0, state.index-1); saveJSON(LS_SAVE, state); render(); };
+  document.getElementById('fwdBtn').onclick = () => {
+    if (state.index === total-1){ finishQuiz(); return; }
+    state.index++; saveJSON(LS_SAVE, state); render();
+  };
+  document.getElementById('saveExitBtn').onclick = () => { saveJSON(LS_SAVE, state); go('home'); };
+  document.getElementById('paletteBtn').onclick = () => { paletteOpen = !paletteOpen; renderQuiz(); };
+  if (paletteOpen){
+    document.querySelectorAll('.palette-btn').forEach(btn => {
+      btn.onclick = () => jumpToQuestion(Number(btn.getAttribute('data-idx')));
+    });
+  }
+}
+
+function renderAnswerArea(q, existing){
+  const answerArea = document.getElementById('answerArea');
+  const feedbackArea = document.getElementById('feedbackArea');
+  const memoArea = document.getElementById('memoArea');
+  const resolved = existing && existing.resolved;
+
+  if (q.type === 'mcq' || q.type === 'tf'){
+    answerArea.innerHTML = `<div class="choices">${q.choices.map((c,i)=>{
+      const letter = String.fromCharCode(65+i);
+      let cls = 'choice-btn';
+      if (resolved){
+        if (String(c) === String(q.correctAnswer)) cls += ' correct';
+        else if (String(existing.lastChosen) === String(c)) cls += ' incorrect';
+        else cls += ' disabled-other';
+      }
+      return `<button class="${cls}" data-choice="${esc(c)}" ${resolved?'disabled':''}><span class="choice-letter">${letter}</span><span>${c}</span></button>`;
+    }).join('')}</div>`;
+    if (!resolved){
+      answerArea.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.onclick = () => submitAnswer(q, btn.getAttribute('data-choice'));
+      });
+    }
+
+  } else if (q.type === 'numeric'){
+    answerArea.innerHTML = `<div class="numeric-row">
+      <input type="text" id="numInput" placeholder="Type your answer" ${resolved?'disabled':''} value="${resolved?esc(existing.lastChosen):''}" />
+      <button class="btn-primary" id="submitNum" ${resolved?'disabled':''}>Submit</button>
+    </div>`;
+    if (!resolved){
+      const submit = () => {
+        const v = document.getElementById('numInput').value;
+        if (v.trim() === '') return;
+        submitAnswer(q, v.trim());
+      };
+      document.getElementById('submitNum').onclick = submit;
+      document.getElementById('numInput').addEventListener('keydown', e => { if (e.key==='Enter') submit(); });
+    }
+
+  } else if (q.type === 'gapfill'){
+    const n = q.blanks;
+    answerArea.innerHTML = `<div class="numeric-row">${Array.from({length:n},(_,i)=>`<input type="text" class="gapInput" data-idx="${i}" placeholder="Blank ${i+1}" ${resolved?'disabled':''} value="${resolved && existing.lastChosen ? esc(existing.lastChosen[i]??''):''}" style="max-width:140px"/>`).join('')}
+      <button class="btn-primary" id="submitGap" ${resolved?'disabled':''}>Submit</button></div>`;
+    if (!resolved){
+      const submit = () => {
+        const vals = Array.from(answerArea.querySelectorAll('.gapInput')).map(i=>i.value.trim());
+        if (vals.some(v=>v==='')) return;
+        submitAnswer(q, vals);
+      };
+      document.getElementById('submitGap').onclick = submit;
+    }
+
+  } else if (q.type === 'select'){
+    const existingSel = resolved && existing.lastChosen ? existing.lastChosen : [];
+    answerArea.innerHTML = `<div class="select-grid">${q.items.map((item,i)=>{
+      let cls = 'select-chip';
+      if (resolved){
+        const wasSelected = existingSel.includes(i);
+        const shouldBeSelected = q.correctIndices.includes(i);
+        if (shouldBeSelected) cls += ' correct';
+        else if (wasSelected) cls += ' incorrect';
+        else cls += ' disabled-other';
+      }
+      return `<button type="button" class="${cls}" data-idx="${i}" ${resolved?'disabled':''}>${esc(item)}</button>`;
+    }).join('')}</div>
+    ${resolved?'':'<div class="row" style="margin-top:10px"><button class="btn-primary" id="submitSelect">Check answer</button></div>'}`;
+    if (!resolved){
+      let armed = new Set();
+      answerArea.querySelectorAll('.select-chip').forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.getAttribute('data-idx'));
+          if (armed.has(i)){ armed.delete(i); btn.classList.remove('armed'); }
+          else { armed.add(i); btn.classList.add('armed'); }
+        };
+      });
+      document.getElementById('submitSelect').onclick = () => submitAnswer(q, [...armed]);
+    }
+
+  } else if (q.type === 'match'){
+    const existingPairs = resolved && existing.lastChosen ? existing.lastChosen : {};
+    answerArea.innerHTML = `<div class="match-row">
+      <div class="match-col">${q.left.map((l,i)=>{
+        let cls='match-btn';
+        if (resolved){
+          const correct = existingPairs[i] === q.correctPairs[i];
+          cls += correct ? ' correct' : ' incorrect';
+        }
+        return `<button type="button" class="${cls}" data-left="${i}" ${resolved?'disabled':''}>${i+1}. ${esc(l)}<span class="match-badge" id="badgeL${i}">${resolved && existingPairs[i]!==undefined ? '→ '+String.fromCharCode(65+existingPairs[i]) : ''}</span></button>`;
+      }).join('')}</div>
+      <div class="match-col">${q.right.map((r,i)=>`<button type="button" class="match-btn" data-right="${i}" ${resolved?'disabled':''}>${String.fromCharCode(65+i)}. ${esc(r)}</button>`).join('')}</div>
+    </div>
+    ${resolved?'':'<div class="row" style="margin-top:10px"><button class="btn-primary" id="submitMatch">Check answer</button></div>'}`;
+    if (!resolved){
+      let armedLeft = null;
+      const pairs = {};
+      const leftBtns = answerArea.querySelectorAll('[data-left]');
+      const rightBtns = answerArea.querySelectorAll('[data-right]');
+      leftBtns.forEach(btn => {
+        btn.onclick = () => {
+          leftBtns.forEach(b=>b.classList.remove('armed'));
+          armedLeft = Number(btn.getAttribute('data-left'));
+          btn.classList.add('armed');
+        };
+      });
+      rightBtns.forEach(btn => {
+        btn.onclick = () => {
+          if (armedLeft === null) return;
+          const ri = Number(btn.getAttribute('data-right'));
+          pairs[armedLeft] = ri;
+          const leftBtn = answerArea.querySelector(`[data-left="${armedLeft}"]`);
+          leftBtn.classList.remove('armed'); leftBtn.classList.add('paired');
+          leftBtn.querySelector('.match-badge').textContent = '→ ' + String.fromCharCode(65+ri);
+          armedLeft = null;
+        };
+      });
+      document.getElementById('submitMatch').onclick = () => submitAnswer(q, pairs);
+    }
+
+  } else if (q.type === 'order'){
+    const existingOrder = resolved && existing.lastChosen ? existing.lastChosen : [];
+    answerArea.innerHTML = `<div class="order-grid">${q.items.map((item,i)=>{
+      let cls = 'order-btn';
+      let badge = '';
+      if (resolved){
+        const pos = existingOrder.indexOf(i);
+        const correctPos = q.correctOrder.indexOf(i);
+        cls += pos === correctOrderIndexOf(q,i) ? ' correct' : ' incorrect';
+        badge = `<span class="order-num">${correctPos+1}</span>`;
+      }
+      return `<button type="button" class="${cls}" data-idx="${i}" ${resolved?'disabled':''}>${badge}<span id="ordBadge${i}"></span>${esc(item)}</button>`;
+    }).join('')}</div>
+    ${resolved?'':'<div class="row" style="margin-top:10px"><button class="btn-secondary" id="resetOrder">Reset</button><button class="btn-primary" id="submitOrder">Check answer</button></div>'}`;
+    if (!resolved){
+      let clicked = [];
+      function refreshBadges(){
+        q.items.forEach((_,i) => {
+          const b = document.getElementById(`ordBadge${i}`);
+          const pos = clicked.indexOf(i);
+          b.innerHTML = pos>=0 ? `<span class="order-num">${pos+1}</span> ` : '';
+        });
+      }
+      answerArea.querySelectorAll('.order-btn').forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.getAttribute('data-idx'));
+          if (clicked.includes(i)){ clicked = clicked.filter(x=>x!==i); btn.classList.remove('clicked'); }
+          else { clicked.push(i); btn.classList.add('clicked'); }
+          refreshBadges();
+        };
+      });
+      document.getElementById('resetOrder').onclick = () => {
+        clicked = [];
+        answerArea.querySelectorAll('.order-btn').forEach(b=>b.classList.remove('clicked'));
+        refreshBadges();
+      };
+      document.getElementById('submitOrder').onclick = () => {
+        if (clicked.length !== q.items.length) return;
+        submitAnswer(q, clicked);
+      };
+    }
+
+  } else if (q.type === 'venn' || q.type === 'carroll'){
+    const labels = q.type === 'venn' ? q.regionLabels : [];
+    const existingAssign = resolved && existing.lastChosen ? existing.lastChosen : {};
+    let gridHTML;
+    if (q.type === 'carroll'){
+      gridHTML = `<div class="diagram-grid">${[0,1,2,3].map(cellIdx => {
+        const row = Math.floor(cellIdx/2), col = cellIdx%2;
+        return `<div class="diagram-cell" data-row="${row}" data-col="${col}">
+          <div class="cell-label">${q.rowLabels[row]} · ${q.colLabels[col]}</div>
+          <div class="cell-chips" id="cellChips${row}_${col}"></div>
+        </div>`;
+      }).join('')}</div>`;
+    } else {
+      gridHTML = `<div class="diagram-grid">${labels.map((lab,i)=>`<div class="diagram-cell" data-region="${i}">
+        <div class="cell-label">${esc(lab)}</div>
+        <div class="cell-chips" id="cellChips${i}"></div>
+      </div>`).join('')}</div>`;
+    }
+    answerArea.innerHTML = `${gridHTML}
+      <div class="chip-pool" id="chipPool">${q.chips.map(c=>`<button type="button" class="pool-chip" data-chip="${c}">${c}</button>`).join('')}</div>
+      ${resolved?'':'<div class="row" style="margin-top:10px"><button class="btn-primary" id="submitDiagram">Check answer</button></div>'}`;
+
+    if (resolved){
+      // show correct placement, colour cells
+      q.chips.forEach(c => {
+        const target = q.type==='carroll' ? `cellChips${q.correctAssignment[c][0]}_${q.correctAssignment[c][1]}` : `cellChips${q.correctAssignment[c]}`;
+        const el = document.getElementById(target);
+        if (el) el.insertAdjacentHTML('beforeend', `<span class="placed-chip">${c}</span>`);
+      });
+      document.querySelectorAll('.pool-chip').forEach(b=>b.style.display='none');
+    } else {
+      let armedChip = null;
+      const assignment = {};
+      const poolBtns = answerArea.querySelectorAll('.pool-chip');
+      const cells = answerArea.querySelectorAll('.diagram-cell');
+      poolBtns.forEach(btn => {
+        btn.onclick = () => {
+          if (btn.classList.contains('placed')) return;
+          poolBtns.forEach(b=>b.classList.remove('armed'));
+          armedChip = Number(btn.getAttribute('data-chip'));
+          btn.classList.add('armed');
+        };
+      });
+      cells.forEach(cell => {
+        cell.onclick = () => {
+          if (armedChip === null) return;
+          const key = q.type==='carroll' ? `${cell.getAttribute('data-row')}_${cell.getAttribute('data-col')}` : cell.getAttribute('data-region');
+          assignment[armedChip] = q.type==='carroll' ? [Number(cell.getAttribute('data-row')),Number(cell.getAttribute('data-col'))] : Number(key);
+          document.getElementById(`cellChips${key}`).insertAdjacentHTML('beforeend', `<span class="placed-chip" data-placed-chip="${armedChip}">${armedChip}</span>`);
+          const chipBtn = Array.from(poolBtns).find(b=>Number(b.getAttribute('data-chip'))===armedChip);
+          if (chipBtn){ chipBtn.classList.remove('armed'); chipBtn.classList.add('placed'); }
+          armedChip = null;
+        };
+      });
+      document.getElementById('submitDiagram').onclick = () => {
+        if (Object.keys(assignment).length !== q.chips.length) return;
+        submitAnswer(q, assignment);
+      };
+    }
+  }
+
+  if (existing){
+    renderFeedback(q, existing, feedbackArea);
+    if (resolved) renderMemo(q, memoArea);
+  }
+}
+
+function correctOrderIndexOf(q, i){ return q.correctOrder.indexOf(i); }
+
+function renderFeedback(q, ans, container){
+  if (!ans.lastWasCorrect && !ans.resolved){
+    container.innerHTML = `<div class="feedback-banner incorrect">🤔 Not quite! Give it one more try.</div>`;
+  } else if (ans.resolved && ans.correct){
+    container.innerHTML = `<div class="feedback-banner correct">${ans.attempts===1 ? '🎉 Correct on the first try! Amazing!' : '✅ Correct! Well done for trying again.'}</div>`;
+  } else if (ans.resolved && !ans.correct){
+    container.innerHTML = `<div class="feedback-banner wrong-final">📚 Not this time — read the memo below to learn why.</div>`;
+  } else {
+    container.innerHTML = '';
+  }
+}
+
+function renderMemo(q, container){
+  const displayAnswer = q.correctAnswerDisplay !== undefined ? q.correctAnswerDisplay : q.correctAnswer;
+  container.innerHTML = `<div class="memo-box">
+    <h4>📝 Study Memo</h4>
+    <div class="ans-line">Correct answer: <b>${displayAnswer}</b></div>
+    <div class="explain">${q.explanation}</div>
+  </div>`;
+}
+
+function numbersEqual(a, b){
+  const na = Number(a), nb = Number(b);
+  if (!Number.isNaN(na) && !Number.isNaN(nb)) return Math.abs(na-nb) < 0.0001;
+  return String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+}
+
+function checkCorrectness(q, chosenRaw){
+  switch (q.type){
+    case 'numeric':
+      return numbersEqual(chosenRaw, q.correctAnswer);
+    case 'gapfill':
+      return Array.isArray(chosenRaw) && chosenRaw.length === q.correctAnswer.length
+        && chosenRaw.every((v,i) => numbersEqual(v, q.correctAnswer[i]));
+    case 'select': {
+      const sel = [...chosenRaw].sort((a,b)=>a-b);
+      const correct = [...q.correctIndices].sort((a,b)=>a-b);
+      return sel.length === correct.length && sel.every((v,i)=>v===correct[i]);
+    }
+    case 'match':
+      return q.left.every((_,i) => chosenRaw[i] === q.correctPairs[i]);
+    case 'order':
+      return Array.isArray(chosenRaw) && chosenRaw.length === q.correctOrder.length
+        && chosenRaw.every((v,i)=>v===q.correctOrder[i]);
+    case 'venn':
+      return q.chips.every(c => chosenRaw[c] === q.correctAssignment[c]);
+    case 'carroll':
+      return q.chips.every(c => {
+        const got = chosenRaw[c], want = q.correctAssignment[c];
+        return Array.isArray(got) && got[0]===want[0] && got[1]===want[1];
+      });
+    default:
+      return String(chosenRaw) === String(q.correctAnswer);
+  }
+}
+
+function chosenToDisplay(q, chosenRaw){
+  if (chosenRaw === null || chosenRaw === undefined) return null;
+  switch (q.type){
+    case 'gapfill': return chosenRaw.join(', ');
+    case 'select': return chosenRaw.map(i=>q.items[i]).join(', ') || '(nothing selected)';
+    case 'match': return q.left.map((l,i)=> chosenRaw[i]!==undefined ? `${l} → ${q.right[chosenRaw[i]]}` : `${l} → ?`).join('; ');
+    case 'order': return chosenRaw.map(i=>q.items[i]).join(' → ');
+    case 'venn': return Object.entries(chosenRaw).map(([chip,region])=>`${chip}→${q.regionLabels[region]}`).join('; ');
+    case 'carroll': return Object.entries(chosenRaw).map(([chip,rc])=>`${chip}→${q.rowLabels[rc[0]]}/${q.colLabels[rc[1]]}`).join('; ');
+    default: return String(chosenRaw);
+  }
+}
+
+function submitAnswer(q, chosenRaw){
+  const existing = state.answers[q.id] || {attempts:0, resolved:false};
+  existing.attempts += 1;
+  existing.lastChosen = chosenRaw;
+  const isCorrect = checkCorrectness(q, chosenRaw);
+
+  if (isCorrect){
+    existing.resolved = true;
+    existing.correct = true;
+    existing.lastWasCorrect = true;
+    state.answers[q.id] = existing;
+    saveJSON(LS_SAVE, state);
+    launchConfetti(existing.attempts===1 ? 60 : 35);
+    document.getElementById('qcard').style.animation = 'none';
+  } else if (existing.attempts >= 1){
+    existing.resolved = true;
+    existing.correct = false;
+    existing.lastWasCorrect = false;
+    state.answers[q.id] = existing;
+    saveJSON(LS_SAVE, state);
+    const card = document.getElementById('qcard');
+    card.classList.add('shake'); setTimeout(()=>card.classList.remove('shake'), 420);
+  } else {
+    existing.resolved = false;
+    existing.lastWasCorrect = false;
+    state.answers[q.id] = existing;
+    saveJSON(LS_SAVE, state);
+    const card = document.getElementById('qcard');
+    card.classList.add('shake'); setTimeout(()=>card.classList.remove('shake'), 420);
+  }
+  renderQuiz();
+}
+
+function finishQuiz(){
+  const total = totalCount();
+  const correct = correctCount();
+  const percent = Math.round((correct/total)*100);
+  const noRetries = Object.values(state.answers).every(a => a.attempts === 1);
+  const usedRetries = Object.values(state.answers).some(a => a.attempts > 1);
+
+  const sectionReports = SECTIONS.map(sec => {
+    const sq = sectionQuestions(sec.key);
+    const sc = sectionCorrectCount(sec.key);
+    return {key: sec.key, name: sec.name, emoji: sec.emoji, correct: sc, total: sq.length, percent: sq.length ? Math.round((sc/sq.length)*100) : 0};
+  }).filter(sr => sr.total > 0);
+
+  const report = {
+    date: Date.now(), correct, total, percent, noRetries, usedRetries, sectionReports,
+    questions: state.questions.map(q => ({
+      prompt: q.prompt, section: q.section, difficulty: q.difficulty,
+      chosen: state.answers[q.id] ? chosenToDisplay(q, state.answers[q.id].lastChosen) : null,
+      correctAnswer: q.correctAnswerDisplay !== undefined ? q.correctAnswerDisplay : q.correctAnswer,
+      wasCorrect: state.answers[q.id] ? !!state.answers[q.id].correct : false,
+      explanation: q.explanation
+    }))
+  };
+  report.badges = computeBadgesForAttempt(report);
+
+  const xpEarned = Object.values(state.answers).reduce((s,a)=> s + (a.correct ? (a.attempts===1?10:5) : 0), 0);
+  addXP(xpEarned);
+  report.xpEarned = xpEarned;
+
+  pushHistory({date: report.date, correct, total, percent, badges: report.badges});
+  localStorage.removeItem(LS_SAVE);
+
+  window._lastReport = report;
+  go('results');
+}
+
+function renderResults(){
+  const report = window._lastReport;
+  if (!report){ go('home'); return; }
+  const stars = report.percent >= 90 ? '⭐⭐⭐' : report.percent >= 70 ? '⭐⭐' : report.percent >= 40 ? '⭐' : '🌱';
+
+  app.innerHTML = `
+    <div class="card results-card">
+      <h1>${report.percent === 100 ? '🏆 Cum Laude!' : report.percent >= 75 ? '🎉 Great Job!' : '💪 Keep Practising!'}</h1>
+      <div class="big-score">${report.correct}/${report.total}</div>
+      <div style="font-size:1.2rem;font-weight:800">${report.percent}% · +${report.xpEarned} XP</div>
+      <div class="stars-row">${stars}</div>
+      <div class="badges-shelf row center">${report.badges.map(b=>`<div class="badge-chip">${b.e}</div>`).join('')}</div>
+      <div class="section-report">
+        ${report.sectionReports.map(sr => `<div class="sr-row"><span>${sr.emoji} ${sr.name}</span><b>${sr.correct}/${sr.total} (${sr.percent}%)</b></div>`).join('')}
+      </div>
+      <div class="row center">
+        <button class="btn-primary" id="downloadBtn">⬇️ Download Summary</button>
+        <button class="btn-warn" id="reviewBtn">🔍 Review Answers</button>
+        <button class="btn-good" id="playAgainBtn">🔄 New Quiz</button>
+        <button class="btn-secondary" id="homeBtn">🏠 Home</button>
+      </div>
+    </div>
+  `;
+  if (report.percent >= 90) launchConfetti(140);
+
+  document.getElementById('downloadBtn').onclick = () => downloadSummary(report);
+  document.getElementById('reviewBtn').onclick = () => { reviewFilter = 'all'; go('review'); };
+  document.getElementById('playAgainBtn').onclick = () => { state = newQuizState(); saveJSON(LS_SAVE, state); go('quiz'); };
+  document.getElementById('homeBtn').onclick = () => go('home');
+}
+
+function downloadSummary(report){
+  const dateStr = new Date(report.date).toLocaleString();
+  const rows = report.questions.map((q,i) => `
+    <tr>
+      <td style="padding:8px;border:1px solid #ddd">${i+1}</td>
+      <td style="padding:8px;border:1px solid #ddd">${(SECTIONS.find(s=>s.key===q.section)||{}).name || q.section} (${q.difficulty})</td>
+      <td style="padding:8px;border:1px solid #ddd">${q.prompt}</td>
+      <td style="padding:8px;border:1px solid #ddd">${q.chosen===null?'<i>no answer</i>':q.chosen}</td>
+      <td style="padding:8px;border:1px solid #ddd">${q.correctAnswer}</td>
+      <td style="padding:8px;border:1px solid #ddd;font-weight:bold;color:${q.wasCorrect?'#04473a':'#8a1f4c'}">${q.wasCorrect?'Correct':'Incorrect'}</td>
+      <td style="padding:8px;border:1px solid #ddd">${q.explanation}</td>
+    </tr>`).join('');
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Maths Quest 6 Results – ${dateStr}</title>
+  <style>body{font-family:Arial,sans-serif;padding:20px;color:#232946}h1{color:#6c63ff}table{border-collapse:collapse;width:100%;font-size:14px}th{background:#eef1ff;padding:8px;border:1px solid #ddd;text-align:left}</style>
+  </head><body>
+  <h1>🌟 Maths Quest 6 – Results</h1>
+  <p><b>Date:</b> ${dateStr}<br/><b>Score:</b> ${report.correct}/${report.total} (${report.percent}%)<br/><b>Badges earned:</b> ${report.badges.map(b=>b.n).join(', ')}</p>
+  <table><thead><tr><th>#</th><th>Topic</th><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Result</th><th>Explanation / Memo</th></tr></thead>
+  <tbody>${rows}</tbody></table>
+  <p style="margin-top:20px;color:#6b7394">Generated by Maths Quest 6 – keep practising and you'll master these in no time!</p>
+  </body></html>`;
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `maths-quest-6-results-${new Date(report.date).toISOString().slice(0,10)}.html`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* ===================== CONFETTI ===================== */
+const canvas = document.getElementById('confetti-canvas');
+const ctx = canvas.getContext('2d');
+function resizeCanvas(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+let confettiParticles = [];
+let confettiRAF = null;
+function launchConfetti(count){
+  const colors = ['#6c63ff','#ff6b9d','#ffb703','#06d6a0','#4cc9f0','#ef476f'];
+  for (let i=0;i<count;i++){
+    confettiParticles.push({
+      x: Math.random()*canvas.width, y: -20 - Math.random()*80,
+      vx: (Math.random()-0.5)*3, vy: 2+Math.random()*3,
+      size: 5+Math.random()*6, color: pick(colors), rot: Math.random()*360, vr:(Math.random()-0.5)*10,
+      life: 0, maxLife: 140+Math.random()*60
+    });
+  }
+  if (!confettiRAF) confettiLoop();
+}
+function confettiLoop(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  confettiParticles.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.rot += p.vr; p.life++;
+    ctx.save();
+    ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+    ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(0, 1 - p.life/p.maxLife);
+    ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);
+    ctx.restore();
+  });
+  confettiParticles = confettiParticles.filter(p => p.life < p.maxLife && p.y < canvas.height+40);
+  if (confettiParticles.length>0){
+    confettiRAF = requestAnimationFrame(confettiLoop);
+  } else {
+    confettiRAF = null;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+}
+
+/* ===================== INIT ===================== */
+render();
+</script>
+</body>
+</html>

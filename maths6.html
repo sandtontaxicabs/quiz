@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Maths Quest 6: Stage 6 Term 1</title>
-<meta name="description" content="A standalone, gamified 50-question quiz for Cambridge Primary Mathematics Stage 6 (South Africa), Term 1 scope: the number system (place value, rounding), numbers and sequences (counting rules, square &amp; cube numbers, common multiples &amp; factors), and averages (mode, median, mean, range). Mixed question types — multiple choice, fill-in, selection, matching, Venn/Carroll diagrams, ordering, and true/false with justification." />
+<meta name="description" content="A standalone, gamified 50-question quiz for Cambridge Primary Mathematics Stage 6 (South Africa), Term 1 scope: the number system (place value, rounding), numbers and sequences (counting rules, square &amp; cube numbers, common multiples &amp; factors), averages (mode, median, mean, range), and equivalent fractions/decimals/percentages discussion prompts. Mixed question types — multiple choice, fill-in, selection, matching, Venn/Carroll diagrams, ordering, and true/false with justification." />
 <meta name="theme-color" content="#2563eb" />
 <link rel="manifest" href="maths6-manifest.json" />
 <link rel="icon" href="icons/icon-192.png" />
@@ -70,6 +70,7 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
 .topic-card.multiplesFactors{background:linear-gradient(135deg,#06d6a0,#1b998b)}
 .topic-card.averages{background:linear-gradient(135deg,#8338ec,#5a189a)}
 .topic-card.timeOrdering{background:linear-gradient(135deg,#2a9d8f,#264653)}
+.topic-card.fracDecPercent{background:linear-gradient(135deg,#f72585,#7209b7)}
 .history-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:14px;background:#f8f9ff;border:1px solid #eceffb;font-size:.92rem}
 .history-item + .history-item{margin-top:8px}
 .badges-shelf{display:flex;flex-wrap:wrap;gap:8px}
@@ -882,6 +883,87 @@ function genTimeOrderingQuestion(difficulty){
   };
 }
 
+/* ===================== QUESTION BANK: "fracDecPercent" (discussion-style equivalence) ===================== */
+const DISCUSSION_NAMES = ['Priya','Zara','Arun','Mia','Leo','Sam','Jodi','Hassan','Sofia','Kwame'];
+function genFracDecPercentQuestion(difficulty){
+  const kind = pick(['compareFractionOfAmount','chainMisconception']);
+
+  if (kind === 'compareFractionOfAmount'){
+    const d1 = pick([2,4,5,8,10]);
+    const n1 = rnd(1,d1-1);
+    const m1 = rnd(2,10);
+    const total1 = d1*m1;
+    const N = n1*m1; // = (n1/d1)*total1, always a whole number
+
+    const sameTotal = Math.random() < 0.4;
+    let d2,n2,total2,isEquivalent;
+
+    if (sameTotal){
+      total2 = total1;
+      const k = pick([2,3,4]);
+      n2 = n1*k; d2 = d1*k;
+      isEquivalent = true;
+    } else {
+      const divs = factorsOf(N).filter(x => x <= 11);
+      n2 = pick(divs);
+      const biggerDivisors = [n2+1,n2+2,n2+3,n2+4].filter(d=>d<=12);
+      d2 = biggerDivisors.length ? pick(biggerDivisors) : n2+1;
+      total2 = (N/n2)*d2;
+      if (total2 === total1){ total2 = total1 + d2; n2 = null; } // extremely rare collision guard, handled below
+      isEquivalent = (n1*d2 === n2*d1);
+    }
+    if (n2 === null || !Number.isFinite(total2) || total2 <= 0 || total2 > 400){
+      // Fallback to the guaranteed-safe "same total" construction if the search above failed.
+      total2 = total1;
+      const k = pick([2,3,4]);
+      n2 = n1*k; d2 = d1*k;
+      isEquivalent = true;
+    }
+
+    const name = pick(DISCUSSION_NAMES);
+    return {
+      id: uid(), section:'fracDecPercent', difficulty, type:'tf',
+      prompt: `${n1}/${d1} of ${total1} and ${n2}/${d2} of ${total2} are both <b>${N}</b>, so ${n1}/${d1} and ${n2}/${d2} are equivalent fractions. Do you agree?`,
+      diagramSVG: null,
+      choices: ['True','False'], correctAnswer: isEquivalent ? 'True' : 'False',
+      explanation: isEquivalent
+        ? `Both calculations use the same total (${total1}) and reach the same answer, so ${n1}/${d1} and ${n2}/${d2} must be the same fraction (both equal ${fmt(n1/d1)}). Agreeing is correct.`
+        : `${n1}/${d1} = ${fmt(n1/d1)} as a decimal, but ${n2}/${d2} = ${fmt(n2/d2)} as a decimal — these are different fractions. They only reached the same answer (${N}) because they were taken of <b>different</b> totals (${total1} and ${total2}). Equal results from different totals does NOT mean the fractions are equivalent, so you should disagree.`
+    };
+  }
+
+  // chainMisconception — "Who agrees with X?" style
+  const presentCorrect = Math.random() < 0.5;
+  const name = pick(DISCUSSION_NAMES);
+  if (presentCorrect){
+    const niceFractions = [[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,10],[3,10],[7,10],[1,20],[1,25]];
+    const [a,b] = pick(niceFractions);
+    const decimal = fmt(a/b);
+    const percent = fmt(decimal*100);
+    return {
+      id: uid(), section:'fracDecPercent', difficulty, type:'tf',
+      prompt: `${name} thinks that ${a}/${b} is the same as ${decimal}, which is the same as ${percent}%. Do you agree with ${name}?`,
+      diagramSVG: null,
+      choices: ['True','False'], correctAnswer: 'True',
+      explanation: `${a}/${b} = ${a} ÷ ${b} = <b>${decimal}</b> as a decimal.<br>${decimal} × 100 = <b>${percent}%</b>.<br>${name} is correct.`
+    };
+  }
+
+  const b = pick([2,3,4,5,6,8,9]);
+  const wrongDecimal = fmt(b/10);
+  const wrongPercent = b;
+  const correctDecimal = fmt(1/b);
+  const correctPercent = fmt(correctDecimal*100);
+  const roundedNote = (1/b) !== correctDecimal ? ' (rounded to 2 decimal places)' : '';
+  return {
+    id: uid(), section:'fracDecPercent', difficulty, type:'tf',
+    prompt: `${name} thinks that 1/${b} is the same as ${wrongDecimal}, which is the same as ${wrongPercent}%. Do you agree with ${name}?`,
+    diagramSVG: null,
+    choices: ['True','False'], correctAnswer: 'False',
+    explanation: `1/${b} = 1 ÷ ${b} = <b>${correctDecimal}</b>${roundedNote} as a decimal (not ${wrongDecimal}).<br>${correctDecimal} × 100 = <b>${correctPercent}%</b> (not ${wrongPercent}%).<br>${name} seems to have just used the denominator's digit instead of actually dividing 1 by ${b} — so ${name} is incorrect.`
+  };
+}
+
 /* ===================== QUIZ GENERATION ===================== */
 const SECTIONS = [
   {key:'placeValue',       name:'Place Value',               emoji:'🔢', gen: genPlaceValueQuestion},
@@ -890,11 +972,12 @@ const SECTIONS = [
   {key:'specialNumbers',   name:'Special Numbers',           emoji:'🔶', gen: genSpecialNumbersQuestion},
   {key:'multiplesFactors', name:'Common Multiples &amp; Factors', emoji:'🧩', gen: genMultiplesFactorsQuestion},
   {key:'averages',         name:'Averages',                  emoji:'📊', gen: genAveragesQuestion},
-  {key:'timeOrdering',     name:'Ordering Time',             emoji:'⏳', gen: genTimeOrderingQuestion}
+  {key:'timeOrdering',     name:'Ordering Time',             emoji:'⏳', gen: genTimeOrderingQuestion},
+  {key:'fracDecPercent',   name:'Fractions, Decimals &amp; Percentages', emoji:'🧮', gen: genFracDecPercentQuestion}
 ];
-// Topic-balanced draw: 50 questions total, roughly even across 7 topics.
+// Topic-balanced draw: 50 questions total, roughly even across 8 topics.
 const DRAW_PLAN = {
-  placeValue:7, rounding:7, sequences:7, specialNumbers:7, multiplesFactors:7, averages:7, timeOrdering:8
+  placeValue:6, rounding:6, sequences:6, specialNumbers:6, multiplesFactors:6, averages:6, timeOrdering:7, fracDecPercent:7
 };
 // Overall quiz-wide difficulty mix (not per-topic): 50 questions total.
 const GLOBAL_DIFF_COUNTS = {hard:25, medium:10, easy:10, grade6:5};
@@ -1033,7 +1116,7 @@ function renderHome(){
       <div class="row between">
         <div>
           <h1>🌟 Maths Quest 6</h1>
-          <p>Cambridge Primary Mathematics Stage 6 (South Africa) — Term 1 scope, 7 topics, 50 Qs, every attempt brand-new</p>
+          <p>Cambridge Primary Mathematics Stage 6 (South Africa) — Term 1 scope, 8 topics, 50 Qs, every attempt brand-new</p>
         </div>
         <div class="level-box">
           <div class="row" style="gap:6px"><span style="font-weight:900">Level ${level}</span> <span style="opacity:.85">⭐</span></div>
@@ -1063,6 +1146,7 @@ function renderHome(){
         <div class="topic-card multiplesFactors"><div><b>🧩 Common Multiples &amp; Factors</b><br><span style="opacity:.9;font-size:.85rem">Venn diagrams, shared factors</span></div></div>
         <div class="topic-card averages"><div><b>📊 Averages</b><br><span style="opacity:.9;font-size:.85rem">Mode, median, mean and range</span></div></div>
         <div class="topic-card timeOrdering"><div><b>⏳ Ordering Time</b><br><span style="opacity:.9;font-size:.85rem">Comparing units from seconds to centuries</span></div></div>
+        <div class="topic-card fracDecPercent"><div><b>🧮 Fractions, Decimals &amp; Percentages</b><br><span style="opacity:.9;font-size:.85rem">Equivalence discussion prompts, agree or disagree?</span></div></div>
       </div>
       <div class="row center" style="margin-top:14px">
         <button class="btn-primary" id="startBtn" style="font-size:1.1rem;padding:14px 28px">🚀 Start New Quiz</button>
